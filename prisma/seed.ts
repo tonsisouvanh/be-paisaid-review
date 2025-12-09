@@ -1,16 +1,26 @@
 import bcrypt from "bcrypt";
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../src/lib/prisma"; // Adjust path if needed
+import { SYSTEM_ACTION, AVAILABLE_RESOURCES } from "../src/config/const"; // Adjust path if needed
+import { config } from "../src/config/env";
 
 async function main() {
   try {
-    console.log("Starting seed...");
+    console.log("🌱 Starting seed...");
 
     // 1. Seed Roles
+    const superAdminRole = await prisma.role.upsert({
+      where: { name: "Super Admin" },
+      update: {},
+      create: {
+        name: "Super Admin",
+        description: "Super Administrator with full system access",
+      },
+    });
+
     const adminRole = await prisma.role.upsert({
       where: { name: "Admin" },
       update: {},
       create: {
-        id: 1,
         name: "Admin",
         description: "Administrator with regular access",
       },
@@ -20,7 +30,6 @@ async function main() {
       where: { name: "Registrar" },
       update: {},
       create: {
-        id: 2,
         name: "Registrar",
         description: "Marriage Registrar",
       },
@@ -30,41 +39,72 @@ async function main() {
       where: { name: "User" },
       update: {},
       create: {
-        id: 3,
         name: "User",
         description: "Regular User",
       },
     });
-    console.log("Roles seeded.");
+    console.log("✅ Roles seeded.");
 
-    // 2. Seed Permissions (Basic set)
-    const permissions = ["user.read", "user.write", "user.delete", "marriage.read", "marriage.write", "marriage.approve", "citizen.read", "citizen.write"];
+    // 2. Generate Permissions Dynamically
+    // We'll generate standard CRUD permissions for all resources, plus "manage"
+    const standardActions = [SYSTEM_ACTION.VIEW, SYSTEM_ACTION.CREATE, SYSTEM_ACTION.UPDATE, SYSTEM_ACTION.DELETE, SYSTEM_ACTION.MANAGE];
 
-    for (const slug of permissions) {
-      await prisma.permission.upsert({
-        where: { slug },
+    const permissionsPayload = [];
+    for (const resource of AVAILABLE_RESOURCES) {
+      for (const action of standardActions) {
+        permissionsPayload.push({
+          slug: `${action}:${resource}`,
+          description: `Permission to ${action} ${resource}`,
+        });
+      }
+    }
+
+    // Add specific custom permissions if needed (e.g. "approve:marriage")
+    permissionsPayload.push({ slug: "approve:marriage", description: "Permission to approve marriage" }, { slug: "reject:marriage", description: "Permission to reject marriage" });
+
+    console.log(`Generating ${permissionsPayload.length} permissions...`);
+
+    // Bulk creation/update of permissions
+    const allKnownPermissions = [];
+    for (const p of permissionsPayload) {
+      const perm = await prisma.permission.upsert({
+        where: { slug: p.slug },
         update: {},
         create: {
-          slug,
-          description: `Permission for ${slug}`,
+          slug: p.slug,
+          description: p.description,
         },
       });
+      allKnownPermissions.push(perm);
     }
-    console.log("Permissions seeded.");
+    console.log("✅ Permissions seeded.");
 
-    // 3. Link Admin Role to All Permissions
-    const allPermissions = await prisma.permission.findMany();
-    for (const perm of allPermissions) {
-      await prisma.rolePermission.upsert({
-        where: { roleId_permissionId: { roleId: adminRole.id, permissionId: perm.id } },
-        update: {},
-        create: {
-          roleId: adminRole.id,
-          permissionId: perm.id,
-        },
-      });
-    }
-    console.log("Admin permissions assigned.");
+    // 3. Assign Permissions
+    // Super Admin gets ALL permissions
+    const superAdminPermsData = allKnownPermissions.map((perm) => ({
+      roleId: superAdminRole.id,
+      permissionId: perm.id,
+    }));
+
+    // Admin gets ALL permissions too (or subset if you prefer)
+    const adminPermsData = allKnownPermissions.map((perm) => ({
+      roleId: adminRole.id,
+      permissionId: perm.id,
+    }));
+
+    // Helper to batch insert role permissions
+    // First, clear existing to avoid unique constraint errors during re-seed
+    await prisma.rolePermission.deleteMany({
+      where: {
+        roleId: { in: [superAdminRole.id, adminRole.id] },
+      },
+    });
+
+    await prisma.rolePermission.createMany({
+      data: [...superAdminPermsData, ...adminPermsData].filter((v, i, a) => a.findIndex((t) => t.roleId === v.roleId && t.permissionId === v.permissionId) === i), // Ensure uniqueness just in case
+      skipDuplicates: true,
+    });
+    console.log("✅ Role Permissions assigned.");
 
     // 4. Seed Locations (Province & District)
     const province = await prisma.province.upsert({
@@ -78,7 +118,7 @@ async function main() {
     });
 
     const district = await prisma.district.upsert({
-      where: { id: 1 }, // Assuming ID 1 for simplicity in seed
+      where: { id: 1 },
       update: {},
       create: {
         districtName: "Xaysettha",
@@ -87,31 +127,52 @@ async function main() {
         provinceId: province.id,
       },
     });
-    console.log("Locations seeded.");
+    console.log("✅ Locations seeded.");
 
-    // 5. Seed Admin User
-    const hashedPassword = await bcrypt.hash("password123", 10);
-    const adminUser = await prisma.user.upsert({
+    // 5. Seed Users
+    const passwordHash = await bcrypt.hash(config.seedPassword, 10);
+
+    // Super Admin User
+    await prisma.user.upsert({
+      where: { username: "superadmin" },
+      update: {
+        passwordHash,
+        roleId: superAdminRole.id,
+      },
+      create: {
+        username: "superadmin",
+        passwordHash,
+        fullName: "Super Administrator",
+        rank: "General",
+        isActive: true,
+        roleId: superAdminRole.id,
+        districtId: district.id,
+      },
+    });
+
+    // Admin User
+    await prisma.user.upsert({
       where: { username: "admin" },
       update: {
-        passwordHash: hashedPassword, // Ensure password is correct if user exists
+        passwordHash,
         roleId: adminRole.id,
-        districtId: district.id,
       },
       create: {
         username: "admin",
-        passwordHash: hashedPassword,
+        passwordHash,
         fullName: "System Administrator",
-        rank: "General",
+        rank: "Colonel",
         isActive: true,
         roleId: adminRole.id,
         districtId: district.id,
       },
     });
 
-    console.log("Admin user seeded: admin / password123");
+    console.log("✅ Users seeded.");
+    console.log(`   - superadmin / ${config.seedPassword}`);
+    console.log(`   - admin / ${config.seedPassword}`);
   } catch (error) {
-    console.error("Error during seeding:", error);
+    console.error("❌ Error during seeding:", error);
     process.exit(1);
   } finally {
     await prisma.$disconnect();

@@ -32,6 +32,7 @@ const envSchema = z.object({
 
   // Other app constants
   MAX_LOGIN_RECORD: z.coerce.number().default(10),
+  SEED_PASSWORD: z.string().default("password"),
 });
 
 // Validate env vars
@@ -60,4 +61,5 @@ export const config = {
   emailPass: env.EMAIL_PASS,
   baseDomain: env.BASE_DOMAIN,
   maxLoginRecord: env.MAX_LOGIN_RECORD,
+  seedPassword: env.SEED_PASSWORD,
 };
