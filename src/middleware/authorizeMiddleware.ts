@@ -1,11 +1,11 @@
 import { NextFunction, Request, Response } from "express";
-import prisma from "../lib/prisma";
+import { prisma } from "../lib/prisma";
 import { Permission } from "../config/const";
 
 export const authorizePermissions = (...requiredPermissions: Permission[]) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<any> => {
     try {
-      const { userId, roleId } = req.user; // From verifyJWT or verifyRefreshToken
+      const { userId, roleId } = req.user || {}; // From requireAuth or requireRefreshToken
       if (!roleId || !userId) {
         return res.status(403).json({
           message: "Forbidden: No role assigned",
@@ -23,7 +23,7 @@ export const authorizePermissions = (...requiredPermissions: Permission[]) => {
           },
         },
         include: {
-          rolePermissions: {
+          permissions: {
             include: { permission: true },
           },
         },
@@ -36,14 +36,15 @@ export const authorizePermissions = (...requiredPermissions: Permission[]) => {
       }
 
       // Admin bypass (optional)
-      if (role.slug.toLowerCase() === "admin") {
+      const roleName = role.name.toLowerCase();
+      if (roleName === "superadmin") {
         return next();
       }
 
       // Extract user's permissions
-      const userPermissions = role.rolePermissions.map((rp: any) => rp.permission.action);
+      const userPermissions = role.permissions.map((rp: any) => rp.permission.slug);
       // Check if all required permissions are present
-      const hasAccess = requiredPermissions.length > 0 ? requiredPermissions.every((perm) => userPermissions.includes(perm)) : false;
+      const hasAccess = requiredPermissions.length > 0 ? requiredPermissions.every((perm) => userPermissions.includes(perm)) : true;
       if (!hasAccess) {
         return res.status(403).json({
           message: "Forbidden: Insufficient permissions",
@@ -62,7 +63,7 @@ export const authorizePermissions = (...requiredPermissions: Permission[]) => {
 /**
  * Middleware to authorize access based on user roles.
  *
- * @param allowedRoles An array of role slugs (e.g., ['admin', 'recruiter', 'viewer']) that are allowed to access the route.
+ * @param allowedRoles An array of role names (e.g., ['admin', 'recruiter', 'viewer']) that are allowed to access the route.
  */
 export const authorizeRoles = (allowedRoles: string[]) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<any> => {
@@ -75,17 +76,17 @@ export const authorizeRoles = (allowedRoles: string[]) => {
         });
       }
 
-      // If roleSlug is already available on req.user (e.g., from JWT payload)
-      // This is the most efficient method if your JWT includes the roleSlug.
+      // If roleName is already available on req.user (e.g., from JWT payload)
+      // This is the most efficient method if your JWT includes the roleName.
       if (req.user.role && allowedRoles.includes(req.user.role.toLowerCase())) {
         return next();
       }
 
-      // Fetch role from the database if roleSlug is not on req.user
-      // This is necessary if only roleId is available and you need the slug.
+      // Fetch role from the database if roleName is not on req.user
+      // This is necessary if only roleId is available and you need the name.
       const userRole = await prisma.role.findUnique({
         where: { id: roleId },
-        select: { slug: true }, // Only fetch the slug
+        select: { name: true }, // Only fetch the name
       });
 
       if (!userRole) {
@@ -96,9 +97,9 @@ export const authorizeRoles = (allowedRoles: string[]) => {
       }
 
       // Convert to lowercase for case-insensitive comparison
-      const currentUserRoleSlug = userRole.slug.toLowerCase();
+      const currentUserRoleName = userRole.name.toLowerCase();
 
-      if (!allowedRoles.includes(currentUserRoleSlug)) {
+      if (!allowedRoles.includes(currentUserRoleName)) {
         return res.status(403).json({
           message: `Forbidden: Only users with roles [${allowedRoles.join(", ")}] can access this resource.`,
           errorCode: "FORBIDDEN_UNAUTHORIZED_ROLE",

@@ -9,6 +9,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import corsOptions from "./config/corOrigins";
 import { config } from "./config/env";
+import { logger } from "./lib/logger";
 // import "./cron";
 import { responseFormatter } from "./lib/responseFormatter";
 import { errorHandler } from "./middleware/errorHandler";
@@ -23,7 +24,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app: Express = express();
-const PORT = process.env.PORT || 8000;
 
 /**
  * ==============================================================================
@@ -41,10 +41,24 @@ app.use(
   })
 );
 
-// Logging (Development only)
-if (config.nodeEnv === "development") {
-  app.use(morgan("dev"));
-}
+// Logging with Morgan & Winston
+const morganFormat = ":method :url :status :response-time ms";
+
+app.use(
+  morgan(morganFormat, {
+    stream: {
+      write: (message) => {
+        const logObject = {
+          method: message.split(" ")[0],
+          url: message.split(" ")[1],
+          status: message.split(" ")[2],
+          responseTime: message.split(" ")[3],
+        };
+        logger.http(JSON.stringify(logObject));
+      },
+    },
+  })
+);
 
 // CORS Config
 app.use(cors(corsOptions));
@@ -71,6 +85,8 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 // Health Check Route
 app.get("/health", (req: Request, res: Response) => {
+  logger.info("Health check endpoint called");
+  logger.debug("Debug log: checking system vitals...");
   res.status(200).json({
     status: "ok",
     uptime: process.uptime(),
@@ -108,9 +124,9 @@ app.use(errorHandler);
  * ==============================================================================
  */
 
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`To test locally: http://localhost:${PORT}/health`);
+const server = app.listen(config.port, () => {
+  logger.info(`🚀 Server running on port ${config.port}`);
+  logger.info(`To test locally: http://localhost:${config.port}/health`);
 });
 
 // Graceful Shutdown Logic

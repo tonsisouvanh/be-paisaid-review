@@ -1,18 +1,19 @@
 import { NextFunction, Request, Response } from "express";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
+import { env } from "../config/env";
 
 // Extend the Request interface to include the user property
 declare module "express-serve-static-core" {
   interface Request {
     user: {
-      userId: number;
+      userId: string;
       roleId: number;
       role: string;
     };
   }
 }
 
-export const verifyJWT = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+export const requireAuth = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
   try {
     const appTypePrefix = req.headers["x-app-type"] || "career";
     // Get the access token from cookies or Authorization header
@@ -23,15 +24,15 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
     }
 
     if (!accessToken) {
-      return res.status(401).json({ error: "Unauthorized", message: "No access token provide" });
+      return res.status(401).json({ error: "Unauthorized", message: "No access token provided" });
     }
 
     // Verify the access token
-    const payload = (await jwt.verify(accessToken, process.env.JWT_ACCESS_SECRET as string)) as any;
+    const payload = (await jwt.verify(accessToken, env.JWT_ACCESS_SECRET)) as any;
 
     // Validate the payload structure
     if (!payload.userId || !payload.roleId) {
-      return res.status(403).json({ error: "Forbidden", message: "Access toke is invalid" });
+      return res.status(403).json({ error: "Forbidden", message: "Access token is invalid" });
     }
     // Set the user payload and proceed
     req.user = payload;
@@ -42,7 +43,7 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
       return res.status(401).json({ error: "Unauthorized", message: "Access token expired" });
     } else if (error instanceof jwt.JsonWebTokenError) {
       // Invalid access token
-      return res.status(403).json({ error: "Forbidden", message: "Invalid access token MDW" });
+      return res.status(403).json({ error: "Forbidden", message: "Invalid access token" });
     }
 
     console.error("Error verifying JWT:", error);
@@ -50,7 +51,7 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
   }
 };
 
-export const verifyJWTOptional = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+export const authenticateOptional = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
   try {
     const appTypePrefix = req.headers["x-app-type"] || "career";
     let accessToken = req.cookies[`${appTypePrefix}_access_token`];
@@ -63,7 +64,7 @@ export const verifyJWTOptional = async (req: Request, res: Response, next: NextF
       return next();
     }
 
-    const payload = (await jwt.verify(accessToken, process.env.JWT_ACCESS_SECRET as string)) as any;
+    const payload = (await jwt.verify(accessToken, env.JWT_ACCESS_SECRET)) as any;
 
     if (!payload.userId || !payload.roleId) {
       return res.status(403).json({ error: "Forbidden", message: "Access token is invalid" });
@@ -83,7 +84,7 @@ export const verifyJWTOptional = async (req: Request, res: Response, next: NextF
   }
 };
 
-export const verifyRefreshToken = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+export const requireRefreshToken = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
   const appTypePrefix = req.headers["x-app-type"] || "career";
   // Get the refresh token from cookies
   const refreshToken = req.cookies[`${appTypePrefix}_refresh_token`];
@@ -92,7 +93,7 @@ export const verifyRefreshToken = async (req: Request, res: Response, next: Next
   }
 
   // Verify the refresh token
-  jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET as string, async (err: any, payload: any) => {
+  jwt.verify(refreshToken, env.JWT_REFRESH_SECRET, async (err: any, payload: any) => {
     if (err) {
       return res.status(403).json({ message: "Forbidden: Invalid refresh token" });
     }

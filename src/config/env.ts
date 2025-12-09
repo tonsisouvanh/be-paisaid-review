@@ -1,42 +1,63 @@
 import dotenv from "dotenv";
+import { z } from "zod";
 
 // Load .env into process.env
 dotenv.config();
 
-function requireEnv(key: string, fallback?: string): string {
-  const value = process.env[key] ?? fallback;
-  if (value === undefined) {
-    throw new Error(`❌ Missing required env var: ${key}`);
-  }
-  return value;
-}
-
-export const config = {
+const envSchema = z.object({
   // Server
-  port: parseInt(requireEnv("PORT", "8000"), 10),
-  nodeEnv: requireEnv("NODE_ENV", "development"),
+  PORT: z.coerce.number().default(8000),
+  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 
   // Database
-  schemaName: requireEnv("SCHEMA_NAME"),
-  databaseUrl: requireEnv("DATABASE_URL"),
+  SCHEMA_NAME: z.string().min(1, "SCHEMA_NAME is required"),
+  DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
 
   // Auth / JWT
-  jwtAccessSecret: requireEnv("JWT_ACCESS_SECRET"),
-  jwtRefreshSecret: requireEnv("JWT_REFRESH_SECRET"),
-  jwtAccessExpiry: requireEnv("JWT_ACCESS_EXPIRY", "15m"),
-  jwtRefreshExpiry: requireEnv("JWT_REFRESH_EXPIRY", "7d"),
-  clearTokenSecret: requireEnv("CLEAR_TOKEN_SECRET"),
+  JWT_ACCESS_SECRET: z.string().min(1, "JWT_ACCESS_SECRET is required"),
+  JWT_REFRESH_SECRET: z.string().min(1, "JWT_REFRESH_SECRET is required"),
+  JWT_ACCESS_EXPIRY: z.string().default("15m"),
+  JWT_REFRESH_EXPIRY: z.string().default("7d"),
+  CLEAR_TOKEN_SECRET: z.string().min(1, "CLEAR_TOKEN_SECRET is required"),
 
   // Application
-  appType: requireEnv("APP_TYPE", "cms"),
+  APP_TYPE: z.string().default("cms"),
 
   // Email
-  emailUser: requireEnv("EMAIL_USER"),
-  emailPass: requireEnv("EMAIL_PASS"),
+  EMAIL_USER: z.string().min(1, "EMAIL_USER is required"),
+  EMAIL_PASS: z.string().min(1, "EMAIL_PASS is required"),
 
   // Domain
-  baseDomain: requireEnv("BASE_DOMAIN", "unitel.com.la"),
+  BASE_DOMAIN: z.string().default("unitel.com.la"),
 
   // Other app constants
-  maxLoginRecord: parseInt(requireEnv("MAX_LOGIN_RECORD", "10"), 10),
+  MAX_LOGIN_RECORD: z.coerce.number().default(10),
+});
+
+// Validate env vars
+const parsed = envSchema.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error("❌ Invalid environment variables:", JSON.stringify(parsed.error.format(), null, 2));
+  process.exit(1);
+}
+
+export const env = parsed.data;
+
+// Export as 'config' to maintain compatibility with existing imports
+export const config = {
+  port: env.PORT,
+  nodeEnv: env.NODE_ENV,
+  schemaName: env.SCHEMA_NAME,
+  databaseUrl: env.DATABASE_URL,
+  jwtAccessSecret: env.JWT_ACCESS_SECRET,
+  jwtRefreshSecret: env.JWT_REFRESH_SECRET,
+  jwtAccessExpiry: env.JWT_ACCESS_EXPIRY,
+  jwtRefreshExpiry: env.JWT_REFRESH_EXPIRY,
+  clearTokenSecret: env.CLEAR_TOKEN_SECRET,
+  appType: env.APP_TYPE,
+  emailUser: env.EMAIL_USER,
+  emailPass: env.EMAIL_PASS,
+  baseDomain: env.BASE_DOMAIN,
+  maxLoginRecord: env.MAX_LOGIN_RECORD,
 };
