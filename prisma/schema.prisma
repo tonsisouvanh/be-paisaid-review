@@ -1,0 +1,347 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// 2. ENUMS
+enum Gender {
+  Male
+  Female
+  Other
+}
+
+enum TripType {
+  SOLO
+  COUPLE
+  FAMILY
+  BUSINESS
+  FRIENDS
+}
+
+enum PlaceStatus {
+  PENDING
+  PUBLISHED
+  ARCHIVED
+  REJECTED
+}
+
+// ==========================================
+// A. AUTHENTICATION & RBAC (Security)
+// ==========================================
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(50) // e.g. "Admin", "Registrar"
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique @db.VarChar(50) // e.g. "marriage.approve"
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relations
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+// Pivot Table for Many-to-Many
+model RolePermission {
+  roleId       Int @map("role_id")
+  permissionId Int @map("permission_id")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  username     String    @unique @db.VarChar(50)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  fullName     String    @map("full_name") @db.VarChar(100)
+  rank         String?   @db.VarChar(50) // e.g. "Pol.Lt.Col"
+  isActive     Boolean   @default(true) @map("is_active")
+  avatar       String?   @db.VarChar(500)
+  bio          String?   @db.VarChar(500)
+  roleId       Int?      @map("role_id")
+  lastLoginAt  DateTime? @map("last_login_at")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at") // Soft Delete
+
+  // Relations
+  role       Role?      @relation(fields: [roleId], references: [id])
+  auditLogs  AuditLog[]
+  district   District?  @relation(fields: [districtId], references: [id])
+  districtId Int?
+
+  // Relations
+  reviews        Review[]
+  favorites      Favorite[]
+  ownedPlaces    Place[]
+  uploadedImages PlaceImage[]
+
+  @@map("users")
+}
+
+model District {
+  id           Int       @id @default(autoincrement())
+  districtName String    @map("district_name") @db.VarChar(255) // Xaysettha
+  districtCode String?   @map("district_code") @db.VarChar(255) // XST, XPT, XNT
+  nameEng      String    @map("name_eng") @db.VarChar(255) // English name
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+  province     Province  @relation(fields: [provinceId], references: [id], onDelete: Cascade)
+  provinceId   Int       @map("province_id")
+  users        User[]
+  places       Place[]
+
+  @@map("districts")
+}
+
+model Province {
+  id           Int        @id @default(autoincrement())
+  provinceName String     @unique @map("province_name") @db.VarChar(255) // Vientiane
+  provinceCode String     @unique @map("province_code") @db.VarChar(255) // VT, SLV, SVK 
+  nameEng      String     @map("name_eng") @db.VarChar(255) // English name
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  deletedAt    DateTime?  @map("deleted_at")
+  districts    District[]
+  places       Place[]
+
+  @@map("provinces")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     String?  @map("user_id") // Nullable for unauthenticated users
+  action     String // e.g., CREATE, UPDATE, DELETE
+  entityType String   @map("entity_type") // e.g., Position, PositionCategory
+  entityId   String?  @map("entity_id") // ID of the affected entity
+  method     String? // HTTP method (GET, POST, etc.)
+  url        String? // Request URL
+  ipAddress  String?  @map("ip_address") // Client IP
+  userAgent  String?  @map("user_agent") // Browser/user-agent
+  details    Json? // Additional data (e.g., before/after changes)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model ErrorLog {
+  id           String   @id @default(uuid())
+  endpoint     String
+  requestBody  Json
+  errorMessage String   @db.Text
+  stackTrace   String?  @db.LongText
+  createdAt    DateTime @default(now())
+
+  @@map("error_logs")
+}
+
+// ==========================================
+// B. CAFE / PLACE INFORMATION SYSTEM
+// ==========================================
+
+model Category {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique @db.VarChar(100)
+  slug        String     @unique @db.VarChar(100)
+  description String?    @db.VarChar(255)
+  icon        String?    @db.VarChar(255) // URL or Icon name
+  parentId    Int?       @map("parent_id")
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  places Place[]
+
+  @@map("categories")
+}
+
+model Amenity {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.VarChar(100)
+  slug      String   @unique @db.VarChar(100)
+  icon      String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  places PlaceAmenity[]
+
+  @@map("amenities")
+}
+
+model Tag {
+  id     Int        @id @default(autoincrement())
+  name   String     @unique @db.VarChar(50) // e.g. "Romantic", "Quiet", "Cheap Eats"
+  slug   String     @unique @db.VarChar(50)
+  places PlaceTag[]
+
+  @@map("tags")
+}
+
+model Place {
+  id          String  @id @default(uuid())
+  name        String  @db.VarChar(255)
+  slug        String  @unique @db.VarChar(255)
+  description String? @db.Text
+  address     String? @db.VarChar(255)
+  latitude    Float?
+  longitude   Float?
+  priceLevel  Int?    @default(1) // 1 to 4 ($ to $$$$) or similar
+  rating      Float   @default(0.0) // Cached average rating
+  reviewCount Int     @default(0) @map("review_count")
+
+  contactInfo  Json? @map("contact_info") // { phone: "", website: "", facebook: "" }
+  openingHours Json? @map("opening_hours") // { mon: "9-5", ... }
+
+  status     PlaceStatus @default(PENDING) // Moderation
+  isVerified Boolean     @default(false) @map("is_verified") // Claimed & Verified
+  isActive   Boolean     @default(true) @map("is_active")
+
+  // Relations
+  categoryId Int      @map("category_id")
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  provinceId Int?      @map("province_id") // Optional link to existing Province/District
+  province   Province? @relation(fields: [provinceId], references: [id])
+  districtId Int?      @map("district_id")
+  district   District? @relation(fields: [districtId], references: [id])
+
+  ownerId String? @map("owner_id") // If a user 'claims' this place
+  owner   User?   @relation(fields: [ownerId], references: [id])
+
+  images    PlaceImage[]
+  reviews   Review[]
+  amenities PlaceAmenity[]
+  tags      PlaceTag[]
+  favorites Favorite[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@index([provinceId, districtId])
+  @@map("places")
+}
+
+// Pivot for Place <-> Amenity
+model PlaceAmenity {
+  placeId   String @map("place_id")
+  amenityId Int    @map("amenity_id")
+
+  place   Place   @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  amenity Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, amenityId])
+  @@map("place_amenities")
+}
+
+model PlaceTag {
+  placeId String @map("place_id")
+  tagId   Int    @map("tag_id")
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  tag   Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, tagId])
+  @@map("place_tags")
+}
+
+// Place Images
+model PlaceImage {
+  id       String  @id @default(uuid())
+  url      String  @db.VarChar(500)
+  caption  String? @db.VarChar(255)
+  isMain   Boolean @default(false) @map("is_main")
+  width    Int?
+  height   Int?
+  blurhash String? @db.VarChar(100)
+
+  placeId String @map("place_id")
+  place   Place  @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  uploadedById String? @map("uploaded_by_id")
+  uploadedBy   User?   @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("place_images")
+}
+
+// Reviews
+model Review {
+  id            String    @id @default(uuid())
+  rating        Int // 1-5
+  comment       String?   @db.Text
+  tripType      TripType? @map("trip_type") // Family, Solo, etc.
+  visitDate     DateTime? @map("visit_date")
+  helpfulCount  Int       @default(0) @map("helpful_count")
+  ownerResponse String?   @map("owner_response") @db.Text // Owner reply
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  placeId String @map("place_id")
+  place   Place  @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  images ReviewImage[] // Users might upload photos with reviews
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([placeId])
+  @@index([userId])
+  @@map("reviews")
+}
+
+model ReviewImage {
+  id  String @id @default(uuid())
+  url String @db.VarChar(500)
+
+  reviewId String @map("review_id")
+  review   Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("review_images")
+}
+
+// Favorites / Saved Places
+model Favorite {
+  userId  String @map("user_id")
+  placeId String @map("place_id")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([userId, placeId])
+  @@map("favorites")
+}
