@@ -22,6 +22,6 @@
     "resolveJsonModule": true
     // "baseUrl": "src"
   },
-  "include": ["src/**/*.ts", "script.ts"],
+  "include": ["src/**/*.ts", "scripts/**/*.ts"],
   "exclude": ["node_modules"]
 }

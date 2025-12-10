@@ -14,7 +14,8 @@
     "db:studio": "npm run with-env npx prisma studio --config ./prisma.config.ts",
     "db:setup": "npm run db:migrate && npm run db:generate && npm run db:seed",
     "db:deploy:prod": "npx prisma migrate deploy && npx prisma generate",
-    "build": "npx prisma generate && tsc --outDir dist && npx mkdirp dist/generated && npx rimraf dist/generated/client && cp -r src/generated/client dist/generated/client"
+    "build": "npx prisma generate && tsc --outDir dist && npx mkdirp dist/generated && npx rimraf dist/generated/client && cp -r src/generated/client dist/generated/client",
+    "generate:postman": "tsx scripts/generate-postman.ts"
   },
   "prisma": {
     "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
