@@ -1,33 +1,40 @@
 import jwt from "jsonwebtoken";
+import { config } from "../config/env";
 
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
 }
 
-export const generateTokens = (payload: { userId: number; roleId: number; role: string }) => {
-  const accessToken = jwt.sign({ userId: payload.userId, roleId: payload.roleId, role: payload.role }, process.env.JWT_ACCESS_SECRET as string, {
-    expiresIn: process.env.NODE_ENV === "production" ? "3h" : "7d",
-  });
+export interface TokenPayload {
+  userId: string;
+  roleId: number;
+  role: string;
+}
 
-  const refreshToken = jwt.sign(
-    { userId: payload.userId, roleId: payload.roleId, role: payload.role },
-    process.env.JWT_REFRESH_SECRET as string,
-    { expiresIn: process.env.NODE_ENV === "production" ? "7d" : "10d" } // 7 days
+export const generateTokens = (payload: TokenPayload): TokenPair => {
+  const accessToken = jwt.sign(
+    {
+      userId: payload.userId,
+      roleId: payload.roleId,
+      role: payload.role,
+    },
+    config.jwtAccessSecret,
+    {
+      expiresIn: config.jwtAccessExpiry,
+    } as jwt.SignOptions
   );
 
-  return { accessToken, refreshToken };
-};
-
-export const generateCmsTokens = (payload: { userId: number; roleId: number; role: string }) => {
-  const accessToken = jwt.sign({ userId: payload.userId, roleId: payload.roleId, role: payload.role }, process.env.JWT_ACCESS_SECRET as string, {
-    expiresIn: process.env.NODE_ENV === "production" ? "3h" : "7d",
-  });
-
   const refreshToken = jwt.sign(
-    { userId: payload.userId, roleId: payload.roleId, role: payload.role },
-    process.env.JWT_REFRESH_SECRET as string,
-    { expiresIn: process.env.NODE_ENV === "production" ? "7d" : "365d" } // 7 days
+    {
+      userId: payload.userId,
+      roleId: payload.roleId,
+      role: payload.role,
+    },
+    config.jwtRefreshSecret,
+    {
+      expiresIn: config.jwtRefreshExpiry,
+    } as jwt.SignOptions
   );
 
   return { accessToken, refreshToken };

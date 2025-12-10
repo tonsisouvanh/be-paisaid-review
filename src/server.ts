@@ -25,6 +25,9 @@ const __dirname = path.dirname(__filename);
 
 const app: Express = express();
 
+// Enable trust proxy for correct IP detection behind load balancers/reverse proxies
+app.set("trust proxy", 1);
+
 /**
  * ==============================================================================
  * Middleware Configuration

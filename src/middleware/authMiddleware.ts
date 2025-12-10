@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import jwt, { TokenExpiredError } from "jsonwebtoken";
-import { env } from "../config/env";
+import jwt from "jsonwebtoken";
+import { config } from "../config/env";
 
 // Extend the Request interface to include the user property
 declare module "express-serve-static-core" {
@@ -15,9 +15,8 @@ declare module "express-serve-static-core" {
 
 export const requireAuth = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
   try {
-    const appTypePrefix = req.headers["x-app-type"] || "career";
     // Get the access token from cookies or Authorization header
-    let accessToken = req.cookies[`${appTypePrefix}_access_token`];
+    let accessToken = req.cookies["access_token"];
     if (!accessToken) {
       const authHeader = req.headers.authorization;
       accessToken = authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
@@ -28,7 +27,7 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
     }
 
     // Verify the access token
-    const payload = (await jwt.verify(accessToken, env.JWT_ACCESS_SECRET)) as any;
+    const payload = (await jwt.verify(accessToken, config.jwtAccessSecret)) as any;
 
     // Validate the payload structure
     if (!payload.userId || !payload.roleId) {
@@ -38,7 +37,7 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
     req.user = payload;
     return next();
   } catch (error) {
-    if (error instanceof TokenExpiredError) {
+    if (error instanceof jwt.TokenExpiredError) {
       // Access token expired; let the Axios interceptor handle refreshing
       return res.status(401).json({ error: "Unauthorized", message: "Access token expired" });
     } else if (error instanceof jwt.JsonWebTokenError) {
@@ -51,49 +50,29 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
   }
 };
 
-export const authenticateOptional = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
-  try {
-    const appTypePrefix = req.headers["x-app-type"] || "career";
-    let accessToken = req.cookies[`${appTypePrefix}_access_token`];
-    if (!accessToken) {
-      const authHeader = req.headers.authorization;
-      accessToken = authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
-    }
-
-    if (!accessToken) {
-      return next();
-    }
-
-    const payload = (await jwt.verify(accessToken, env.JWT_ACCESS_SECRET)) as any;
-
-    if (!payload.userId || !payload.roleId) {
-      return res.status(403).json({ error: "Forbidden", message: "Access token is invalid" });
-    }
-
-    req.user = payload;
-    return next();
-  } catch (error) {
-    if (error instanceof TokenExpiredError) {
-      return res.status(401).json({ error: "Unauthorized", message: "Access token expired" });
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      return res.status(403).json({ error: "Forbidden", message: "Invalid access token" });
-    }
-
-    console.error("Error verifying optional JWT:", error);
-    return res.status(500).json({ message: "Internal server error" });
-  }
-};
-
 export const requireRefreshToken = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
-  const appTypePrefix = req.headers["x-app-type"] || "career";
-  // Get the refresh token from cookies
-  const refreshToken = req.cookies[`${appTypePrefix}_refresh_token`];
+  // 1. Try Cookies
+  let refreshToken = req.cookies["refresh_token"];
+
+  // 2. Try Body (common for mobile/SPA no-cookie flows)
+  if (!refreshToken && req.body.refreshToken) {
+    refreshToken = req.body.refreshToken;
+  }
+
+  // 3. Try Header (less common for refresh, but valid)
+  if (!refreshToken) {
+    const authHeader = req.headers.authorization;
+    if (authHeader?.startsWith("Bearer ")) {
+      refreshToken = authHeader.split(" ")[1];
+    }
+  }
+
   if (!refreshToken) {
     return res.status(403).json({ message: "Unauthorized: No refresh token provided", errorCode: "NO_REFRESH_TOKEN_PROVIDED" });
   }
 
   // Verify the refresh token
-  jwt.verify(refreshToken, env.JWT_REFRESH_SECRET, async (err: any, payload: any) => {
+  jwt.verify(refreshToken, config.jwtRefreshSecret, async (err: any, payload: any) => {
     if (err) {
       return res.status(403).json({ message: "Forbidden: Invalid refresh token" });
     }
