@@ -2,6 +2,9 @@ import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { config } from "../config/env";
 
+import { verifyRefreshToken } from "../services/token.service";
+import { AppError } from "./errorHandler";
+
 // Extend the Request interface to include the user property
 declare module "express-serve-static-core" {
   interface Request {
@@ -10,6 +13,7 @@ declare module "express-serve-static-core" {
       roleId: number;
       role: string;
     };
+    refreshTokenId?: string; // Track the ID for rotation
   }
 }
 
@@ -51,34 +55,52 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
 };
 
 export const requireRefreshToken = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
-  // 1. Try Cookies
-  let refreshToken = req.cookies["refresh_token"];
+  try {
+    // 1. Try Cookies
+    let refreshToken = req.cookies["refresh_token"];
 
-  // 2. Try Body (common for mobile/SPA no-cookie flows)
-  if (!refreshToken && req.body.refreshToken) {
-    refreshToken = req.body.refreshToken;
-  }
-
-  // 3. Try Header (less common for refresh, but valid)
-  if (!refreshToken) {
-    const authHeader = req.headers.authorization;
-    if (authHeader?.startsWith("Bearer ")) {
-      refreshToken = authHeader.split(" ")[1];
-    }
-  }
-
-  if (!refreshToken) {
-    return res.status(403).json({ message: "Unauthorized: No refresh token provided", errorCode: "NO_REFRESH_TOKEN_PROVIDED" });
-  }
-
-  // Verify the refresh token
-  jwt.verify(refreshToken, config.jwtRefreshSecret, async (err: any, payload: any) => {
-    if (err) {
-      return res.status(403).json({ message: "Forbidden: Invalid refresh token" });
+    // 2. Try Body (common for mobile/SPA no-cookie flows)
+    if (!refreshToken && req.body.refreshToken) {
+      refreshToken = req.body.refreshToken;
     }
 
-    // Attach the payload to the request object
-    req.user = payload;
+    // 3. Try Header (less common for refresh, but valid)
+    if (!refreshToken) {
+      const authHeader = req.headers.authorization;
+      if (authHeader?.startsWith("Bearer ")) {
+        refreshToken = authHeader.split(" ")[1];
+      }
+    }
+
+    if (!refreshToken) {
+      return res.status(403).json({ message: "Unauthorized: No refresh token provided", errorCode: "NO_REFRESH_TOKEN_PROVIDED" });
+    }
+
+    // Verify the refresh token using Service (DB check)
+    const tokenRecord = await verifyRefreshToken(refreshToken);
+
+    // Attach the user payload
+    // Note: User might have changed roles, so using the DB record is safer than JWT payload
+    if (!tokenRecord.user || !tokenRecord.user.role) {
+      return res.status(403).json({ message: "User/Role not found for this token" });
+    }
+
+    req.user = {
+      userId: tokenRecord.userId,
+      roleId: tokenRecord.user.roleId as number, // schema has Int? but logic assumes existing
+      role: tokenRecord.user.role.name,
+    };
+
+    req.refreshTokenId = tokenRecord.id;
+
     next();
-  });
+  } catch (error: any) {
+    // Handle specific errors (AppError)
+    if (error instanceof AppError) {
+      return res.status(error.statusCode).json({ message: error.message, errorCode: error.errorCode });
+    }
+
+    console.error("Refresh Token Error:", error);
+    return res.status(403).json({ message: "Forbidden: Invalid refresh token" });
+  }
 };

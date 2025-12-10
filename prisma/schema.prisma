@@ -97,6 +97,7 @@ model User {
   favorites      Favorite[]
   ownedPlaces    Place[]
   uploadedImages PlaceImage[]
+  refreshTokens  RefreshToken[]
 
   @@map("users")
 }
@@ -344,4 +345,20 @@ model Favorite {
 
   @@id([userId, placeId])
   @@map("favorites")
+}
+
+model RefreshToken {
+  id          String   @id @default(uuid())
+  hashedToken String?  @map("hashed_token") @db.VarChar(500)
+  userId      String   @map("user_id")
+  revoked     Boolean  @default(false)
+  expiresAt   DateTime @map("expires_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  replacedBy  String?  @map("replaced_by")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
 }

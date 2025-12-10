@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import { Request, Response } from "express";
 import { ErrorCodes } from "../config/errorCodes";
 import { clearAccessToken, clearRefreshToken, setAccessTokenCookie, setRefreshTokenCookie } from "../lib/cookies";
-import { generateTokens } from "../lib/generateTokens";
+import { generateAuthTokens, revokeRefreshToken, rotateRefreshToken } from "../services/token.service";
 import { logger } from "../lib/logger";
 import { prisma } from "../lib/prisma"; // Adjust path if needed
 
@@ -55,6 +55,9 @@ export const register = async (req: Request, res: Response): Promise<Response> =
         id: newUser.id,
         username: newUser.username,
         fullName: newUser.fullName,
+        role: userRole.name,
+        avatar: newUser.avatar,
+        rank: newUser.rank,
       },
     });
   } catch (error) {
@@ -106,11 +109,11 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
       });
     }
 
-    // Generate tokens
-    const tokens = generateTokens({
-      userId: user.id,
+    // Generate tokens (DB Opaque Refresh Token)
+    const tokens = await generateAuthTokens({
+      id: user.id,
       roleId: user.roleId,
-      role: user.role.name,
+      role: { name: user.role.name },
     });
 
     // Set cookies
@@ -126,6 +129,8 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
         username: user.username,
         fullName: user.fullName,
         role: user.role.name,
+        avatar: user.avatar,
+        rank: user.rank,
       },
       tokens, // Optional: return tokens in body as well for mobile/non-cookie clients
     });
@@ -153,14 +158,25 @@ export const refreshToken = async (req: Request, res: Response): Promise<Respons
       return res.status(403).json({ message: "Invalid refresh token state" });
     }
 
-    // Generate new TOKENS (Rotate both? or just access? Usually just access, but rotating refresh is safer)
-    // Let's just rotate access token for now, keeping refresh token until it expires,
-    // OR rotate both. The generateTokens function creates BOTH.
-    // Generate new TOKENS
-    const tokens = generateTokens({
-      userId: user.id,
+    // ROTATE REFRESH TOKEN
+    // Verify happens in middleware? No, middleware logic needs update.
+    // BUT here we assume middleware attached `refreshToken` record to `req.refreshToken`?
+    // Wait, let's just use the service to rotate using the ID found in middleware.
+
+    // We assume middleware populated req.user and req.refreshTokenId (we need to update middleware to do this)
+    // For now, let's assume req.refreshTokenId is available or we parse it again?
+    // Better: Middleware tracks the token ID.
+
+    const oldTokenId = (req as any).refreshTokenId; // We will ensure middleware sets this
+
+    if (!oldTokenId) {
+      return res.status(401).json({ message: "Unknown refresh token state" });
+    }
+
+    const tokens = await rotateRefreshToken(oldTokenId, {
+      id: user.id,
       roleId: user.roleId,
-      role: user.role.name,
+      role: { name: user.role.name },
     });
 
     // If cookies are supported/used (appType check was removed, but we can check if cookie existed)
@@ -185,8 +201,21 @@ export const refreshToken = async (req: Request, res: Response): Promise<Respons
  * Logout
  */
 export const logout = async (req: Request, res: Response): Promise<Response> => {
-  clearAccessToken(res);
-  clearRefreshToken(res);
+  try {
+    // Revoke token if present
+    const refreshToken = req.cookies["refresh_token"] || req.body.refreshToken;
+    if (refreshToken && refreshToken.includes(".")) {
+      const tokenId = refreshToken.split(".")[0];
+      await revokeRefreshToken(tokenId);
+    }
+  } catch (error) {
+    logger.error("Logout Error:", error);
+    // Fallthrough to clear cookies
+  } finally {
+    clearAccessToken(res);
+    clearRefreshToken(res);
+  }
+
   return res.status(200).json({ message: "Logged out successfully" });
 };
 
@@ -231,10 +260,10 @@ export const loginNoCookie = async (req: Request, res: Response): Promise<Respon
       });
     }
 
-    const tokens = generateTokens({
-      userId: user.id,
+    const tokens = await generateAuthTokens({
+      id: user.id,
       roleId: user.roleId,
-      role: user.role.name,
+      role: { name: user.role.name },
     });
 
     logger.info(`User logged in (no-cookie): ${user.username}`);
@@ -246,6 +275,8 @@ export const loginNoCookie = async (req: Request, res: Response): Promise<Respon
         username: user.username,
         fullName: user.fullName,
         role: user.role.name,
+        avatar: user.avatar,
+        rank: user.rank,
       },
       tokens,
     });
@@ -275,18 +306,25 @@ export const getMe = async (req: Request, res: Response): Promise<Response> => {
     });
 
     if (!user || !user.role) {
-      return res.status(404).json({ message: "User not found or has no role" });
+      return res.status(404).json({
+        message: "User not found or has no role",
+        errorCode: ErrorCodes.RESOURCE_NOT_FOUND,
+      });
     }
 
     // Flatten permissions
     const permissions = user.role.permissions.map((rp) => rp.permission.slug);
 
     return res.status(200).json({
-      id: user.id,
-      username: user.username,
-      fullName: user.fullName,
-      role: user.role.name,
-      permissions,
+      user: {
+        id: user.id,
+        username: user.username,
+        fullName: user.fullName,
+        role: user.role.name,
+        avatar: user.avatar,
+        rank: user.rank,
+        permissions,
+      },
     });
   } catch (error) {
     logger.error("GetMe Error:", error);
