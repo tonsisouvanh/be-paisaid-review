@@ -1,7 +1,6 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
-import jwt from "jsonwebtoken";
-import { config } from "../config/env";
+import { ErrorCodes } from "../config/errorCodes";
 import { clearAccessToken, clearRefreshToken, setAccessTokenCookie, setRefreshTokenCookie } from "../lib/cookies";
 import { generateTokens } from "../lib/generateTokens";
 import { logger } from "../lib/logger";
@@ -22,7 +21,7 @@ export const register = async (req: Request, res: Response): Promise<Response> =
     if (existingUser) {
       return res.status(409).json({
         message: "Username already exists",
-        errorCode: "USERNAME_EXISTS",
+        errorCode: ErrorCodes.USERNAME_EXISTS,
       });
     }
 
@@ -80,14 +79,14 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
     if (!user) {
       return res.status(401).json({
         message: "Invalid credentials",
-        errorCode: "INVALID_CREDENTIALS",
+        errorCode: ErrorCodes.INVALID_CREDENTIALS,
       });
     }
 
     if (!user.isActive) {
       return res.status(403).json({
         message: "Account is inactive",
-        errorCode: "ACCOUNT_INACTIVE",
+        errorCode: ErrorCodes.ACCOUNT_INACTIVE,
       });
     }
 
@@ -96,14 +95,14 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
     if (!isPasswordValid) {
       return res.status(401).json({
         message: "Invalid credentials",
-        errorCode: "INVALID_CREDENTIALS",
+        errorCode: ErrorCodes.INVALID_CREDENTIALS,
       });
     }
 
     if (!user.role || !user.roleId) {
       return res.status(403).json({
         message: "User has no role assigned",
-        errorCode: "NO_ROLE_ASSIGNED",
+        errorCode: ErrorCodes.NO_ROLE_ASSIGNED,
       });
     }
 
@@ -206,14 +205,14 @@ export const loginNoCookie = async (req: Request, res: Response): Promise<Respon
     if (!user) {
       return res.status(401).json({
         message: "Invalid credentials",
-        errorCode: "INVALID_CREDENTIALS",
+        errorCode: ErrorCodes.INVALID_CREDENTIALS,
       });
     }
 
     if (!user.isActive) {
       return res.status(403).json({
         message: "Account is inactive",
-        errorCode: "ACCOUNT_INACTIVE",
+        errorCode: ErrorCodes.ACCOUNT_INACTIVE,
       });
     }
 
@@ -221,14 +220,14 @@ export const loginNoCookie = async (req: Request, res: Response): Promise<Respon
     if (!isPasswordValid) {
       return res.status(401).json({
         message: "Invalid credentials",
-        errorCode: "INVALID_CREDENTIALS",
+        errorCode: ErrorCodes.INVALID_CREDENTIALS,
       });
     }
 
     if (!user.role || !user.roleId) {
       return res.status(403).json({
         message: "User has no role assigned",
-        errorCode: "NO_ROLE_ASSIGNED",
+        errorCode: ErrorCodes.NO_ROLE_ASSIGNED,
       });
     }
 

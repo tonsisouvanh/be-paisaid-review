@@ -13,6 +13,7 @@ import { logger } from "./lib/logger";
 // import "./cron";
 import { responseFormatter } from "./lib/responseFormatter";
 import { errorHandler } from "./middleware/errorHandler";
+import { ErrorCodes } from "./config/errorCodes";
 // import { globalApiRateLimit } from "./middleware/rateLimitMiddleware";
 import routes from "./routes";
 
@@ -112,7 +113,7 @@ app.all("*", (req: Request, res: Response) => {
       res.status(404).send("<h1>404 Not Found</h1><p>The requested resource was not found.</p>");
     }
   } else if (req.accepts("json")) {
-    res.status(404).json({ message: "404 Not Found", errorCode: "RESOURCE_NOT_FOUND" });
+    res.status(404).json({ message: "404 Not Found", errorCode: ErrorCodes.RESOURCE_NOT_FOUND });
   } else {
     res.status(404).type("txt").send("404 Not Found");
   }

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { Prisma } from "../generated/client/client";
 import { handlePrismaError } from "../lib/utils";
+import { ErrorCodes } from "../config/errorCodes";
 
 // Custom Application Error Class
 export class AppError extends Error {
@@ -8,7 +9,7 @@ export class AppError extends Error {
   public readonly errorCode: string;
   public readonly isOperational: boolean;
 
-  constructor(message: string, statusCode: number = 500, errorCode: string = "INTERNAL_SERVER_ERROR", isOperational: boolean = true) {
+  constructor(message: string, statusCode: number = 500, errorCode: string = ErrorCodes.INTERNAL_SERVER_ERROR, isOperational: boolean = true) {
     super(message);
     Object.setPrototypeOf(this, new.target.prototype);
     this.name = this.constructor.name;
@@ -22,7 +23,7 @@ export class AppError extends Error {
 export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction): void => {
   let statusCode = 500;
   let message = "An unexpected error occurred";
-  let errorCode = "INTERNAL_SERVER_ERROR";
+  let errorCode: string = ErrorCodes.INTERNAL_SERVER_ERROR;
   let meta: any = undefined;
 
   // 1. Handle Known App Errors
