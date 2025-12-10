@@ -1,4 +1,4 @@
-import { Prisma } from "../generated/client";
+import { Prisma } from "../generated/client/client";
 import { formatDistanceToNow } from "date-fns";
 import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 
@@ -105,19 +105,6 @@ export const formatPrice = (price: number, currency?: string) => {
     style: "currency",
     currency: currency || "LAK",
   }).format(price);
-};
-
-export const getPaymentStatusColor = (status: string) => {
-  switch (status.toLowerCase()) {
-    case "paid":
-      return "green";
-    case "pending":
-      return "orange";
-    case "failed":
-      return "red";
-    default:
-      return "default";
-  }
 };
 
 export const provinceMapping: { [key: string]: string } = {

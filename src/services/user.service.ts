@@ -1,72 +1,84 @@
 import { Prisma } from "../generated/client/client";
 import { prisma } from "../lib/prisma";
-import { paginateQuery } from "../utils";
-import bcrypt from "bcrypt";
+import { PaginatedResponse } from "../types/app.type";
+import { UserQuery } from "../types/user.type";
+import { paginate } from "../lib/pagination";
+import bcrypt from "bcrypt"; // Import needed for these functions
 
-interface QueryParams {
-  page?: string;
-  limit?: string;
-  q?: string;
-  roleId?: string;
-  departmentId?: string; // Kept for interface compatibility but might be unused if Department is gone
-  districtId?: string;
-}
-
-export const buildFilter = (query: QueryParams): Prisma.UserWhereInput => {
+/**
+ * Build dynamic where clause from query params
+ */
+const buildWhereClause = (query: UserQuery): Prisma.UserWhereInput => {
   const where: Prisma.UserWhereInput = { deletedAt: null };
 
+  // Search (q)
   if (query.q) {
-    where.OR = [{ fullName: { contains: query.q } }, { username: { contains: query.q } }, { rank: { contains: query.q } }];
+    const search = query.q.trim();
+    where.OR = [
+      { username: { contains: search } }, // Case insensitive usually depends on DB collation
+      { fullName: { contains: search } },
+      { rank: { contains: search } },
+    ];
   }
 
+  // Filter: Status
+  if (query.isActive !== undefined) {
+    where.isActive = query.isActive === "true";
+  }
+
+  // Filter: Role
   if (query.roleId) {
-    const roleId = parseInt(query.roleId, 10);
-    if (!isNaN(roleId)) {
-      where.roleId = roleId;
-    }
-  }
-
-  if (query.districtId) {
-    const districtId = parseInt(query.districtId, 10);
-    if (!isNaN(districtId)) {
-      where.districtId = districtId;
+    const rId = parseInt(query.roleId);
+    if (!isNaN(rId)) {
+      where.roleId = rId;
     }
   }
 
   return where;
 };
 
-export const fetchAllUsers = async (query: QueryParams) => {
-  const page = parseInt(query.page || "1", 10);
-  const limit = parseInt(query.limit || "10", 10);
-  const where = buildFilter(query);
+/**
+ * Fetch Users with Pagination, Sorting, Filtering
+ */
+export const fetchAllUsers = async (query: UserQuery): Promise<PaginatedResponse<any>> => {
+  // Sorting
+  const sortBy = query.sortBy || "createdAt";
+  const sortDir = query.sortDir === "asc" ? "asc" : "desc";
+  const orderBy = { [sortBy]: sortDir };
 
-  const totalElements = await prisma.user.count({ where });
-  const { skip, adjustedPage, totalPages } = paginateQuery(page, limit, totalElements);
+  // Where Clause
+  const where = buildWhereClause(query);
 
-  const result = await prisma.user.findMany({
-    where,
-    skip,
-    take: limit,
-    include: {
-      role: true,
-      district: true,
+  const result = await paginate(
+    prisma.user,
+    {
+      where,
+      orderBy,
+      include: {
+        role: { select: { id: true, name: true } },
+        district: { select: { id: true, districtName: true } },
+      },
     },
-    orderBy: { createdAt: "desc" },
-  });
+    { page: query.page, limit: query.limit }
+  );
 
-  // Remove passwordHash from result
-  const safeResult = result.map((user) => {
-    const { passwordHash, ...rest } = user;
+  // Sanitize users (remove passwordHash)
+  const safeUsers = result.data.map((u: any) => {
+    const { passwordHash, ...rest } = u;
     return rest;
   });
 
-  return { data: safeResult, currentPage: adjustedPage, totalPages, totalElements, limit };
+  return {
+    ...result,
+    data: safeUsers,
+  };
 };
+
+// --- Restored Functions ---
 
 export const fetchUserById = async (id: string) => {
   const user = await prisma.user.findUnique({
-    where: { id },
+    where: { id, deletedAt: null },
     include: {
       role: true,
       district: true,
@@ -93,8 +105,8 @@ export const createNewUser = async (data: any) => {
       passwordHash: hashedPassword,
       fullName: data.fullName,
       rank: data.rank,
-      roleId: data.roleId,
-      districtId: data.districtId,
+      roleId: parseInt(data.roleId),
+      districtId: data.districtId ? parseInt(data.districtId) : null,
       isActive: data.isActive ?? true,
     },
   });
@@ -108,6 +120,9 @@ export const updateExistingUser = async (id: string, data: any) => {
     delete updatedData.password;
   }
 
+  if (updatedData.roleId) updatedData.roleId = parseInt(updatedData.roleId);
+  if (updatedData.districtId) updatedData.districtId = parseInt(updatedData.districtId);
+
   return await prisma.user.update({
     where: { id },
     data: updatedData,
@@ -117,7 +132,7 @@ export const updateExistingUser = async (id: string, data: any) => {
 export const softRemoveUser = async (id: string) => {
   return await prisma.user.update({
     where: { id },
-    data: { deletedAt: new Date() },
+    data: { deletedAt: new Date(), isActive: false },
   });
 };
 

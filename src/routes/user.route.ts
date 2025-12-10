@@ -7,10 +7,16 @@ import { UserSchema } from "../schemas/user.schema";
 
 const router: Router = express.Router();
 
+// ==========================================
+// 1. SELF MANAGEMENT (Authenticated Users)
+// ==========================================
 router.post("/change-password", requireAuth, changeUserPassword);
 router.post("/update-user-profile", requireAuth, updateUserProfile);
 
-// Base check: User must have a role
+// ==========================================
+// 2. ADMIN MANAGEMENT (RBAC Restricted)
+// ==========================================
+// Apply base role check for all admin routes
 router.use(requireAuth, authorizePermissions());
 
 router.get("/", authorizePermissions("view:users"), getUsers);

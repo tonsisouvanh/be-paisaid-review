@@ -1,10 +1,12 @@
-import { Request, Response, NextFunction } from "express";
-import { fetchAllUsers, fetchUserById, createNewUser, updateExistingUser, softRemoveUser, changePasswordService, resetPasswordService } from "../services/user.service";
-import { UserSchema, ChangePasswordSchema, ResetPasswordSchema } from "../schemas/user.schema";
+import { NextFunction, Request, Response } from "express";
+import { ChangePasswordSchema, ResetPasswordSchema } from "../schemas/user.schema";
+import { changePasswordService, createNewUser, fetchAllUsers, fetchUserById, resetPasswordService, softRemoveUser, updateExistingUser } from "../services/user.service";
+import { UserQuery } from "../types/user.type";
 
 export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await fetchAllUsers(req.query as any);
+    const query: UserQuery = req.query;
+    const result = await fetchAllUsers(query);
     res.json(result);
   } catch (error) {
     next(error);
@@ -59,7 +61,7 @@ export const changeUserPassword = async (req: Request, res: Response, next: Next
   try {
     const { oldPassword, newPassword } = ChangePasswordSchema.parse(req.body);
     // Assuming user ID is attached to req.user by auth middleware
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId || (req as any).user?.id; // Handle possible interface variations
 
     if (!userId) {
       return res.status(401).json({ message: "Unauthorized" });
@@ -85,11 +87,16 @@ export const resetUserPassword = async (req: Request, res: Response, next: NextF
 
 export const updateUserProfile = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId || (req as any).user?.id;
     if (!userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
-    const result = await updateExistingUser(userId, req.body);
+
+    // Security: Whitelist allowed fields. Prevent roleId/isActive escalation.
+    const { fullName, avatar, bio, districtId } = req.body;
+    const safeUpdateData = { fullName, avatar, bio, districtId };
+
+    const result = await updateExistingUser(userId, safeUpdateData);
     const { passwordHash, ...safeUser } = result;
     res.json(safeUser);
   } catch (error) {

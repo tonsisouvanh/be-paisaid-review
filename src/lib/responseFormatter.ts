@@ -47,6 +47,10 @@ export const responseFormatter = (req: Request, res: Response, next: NextFunctio
       // If the payload strictly follows { data: ... }, use inner data
       if (body && typeof body === "object" && "data" in body) {
         data = body.data;
+        // Support pagination mapping
+        if ("pagination" in body) {
+          meta = { ...meta, pagination: body.pagination };
+        }
       }
     } else {
       // For errors, move body to error field
