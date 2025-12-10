@@ -1,5 +1,5 @@
-import { Prisma } from "../generated/client";
-import prisma from "../lib/prisma";
+import { Prisma } from "../generated/client/client";
+import { prisma } from "../lib/prisma";
 import { paginateQuery } from "../utils";
 
 interface QueryParams {
