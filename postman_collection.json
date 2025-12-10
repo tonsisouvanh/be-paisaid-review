@@ -1,8 +1,9 @@
 {
   "info": {
-    "_postman_id": "e2s71bhei3aohxr9fpy67",
-    "name": "Paisaid Jimoi API",
-    "description": "Auto-generated Postman collection for Paisaid Jimoi API",
+    "_postman_id": "k1286wag6a9mc511imnsqq",
+    "name": "Paisaid Jimoi API v1.0.0-build.202512101345",
+    "version": "1.0.0-build.202512101345",
+    "description": "Auto-generated Postman collection for Paisaid Jimoi API (v1.0.0-build.202512101345)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -370,12 +371,360 @@
           }
         }
       ]
+    },
+    {
+      "name": "RBAC",
+      "item": [
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Role By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Role\",\n  \"description\": \"Description of the role\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/permissions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "permissions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Permission By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/permissions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "permissions",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/permissions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "permissions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"resource:action\",\n  \"description\": \"Permission description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/permissions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "permissions",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/permissions/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "permissions",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Role Permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:roleId/permissions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":roleId",
+                "permissions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign Permissions to Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:roleId/permissions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":roleId",
+                "permissions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissionIds\": [\n    1,\n    2,\n    3\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "variable": [
     {
       "key": "base_url",
       "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "access_token": "",
+      "type": "string"
+    },
+    {
+      "refresh_token": "",
+      "type": "string"
+    },
+    {
+      "userId": "",
       "type": "string"
     }
   ]

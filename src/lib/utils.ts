@@ -28,11 +28,17 @@ export const handlePrismaError = (error: Prisma.PrismaClientKnownRequestError) =
   if (error.code) {
     switch (error.code) {
       case "P2002":
-        return { statusCode: 409, message: "Unique constraint error" };
+        // Extract field name from meta if available
+        const target = (error.meta?.target as string[]) || [];
+        const field = target.length > 0 ? target.join(", ") : "field";
+        return {
+          statusCode: 409,
+          message: `Unique constraint failed on ${field}. Value already exists.`,
+        };
       case "P2014":
         return { statusCode: 400, message: "Invalid ID provided" };
       case "P2003":
-        return { statusCode: 400, message: "Foreign key constraint failed" };
+        return { statusCode: 400, message: "Foreign key constraint failed. Related record not found." };
       case "P2025":
         return { statusCode: 404, message: "Record not found" };
       default:

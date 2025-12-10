@@ -6,12 +6,19 @@ const generateId = () => {
   return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 };
 
+// Read package.json for version
+const packageJson = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8"));
+// Add build timestamp (YYYYMMDDHHmm)
+const buildTimestamp = new Date().toISOString().replace(/[-T:]/g, "").slice(0, 12);
+const APP_VERSION = `${packageJson.version}-build.${buildTimestamp}`;
+
 // Base structure of a Postman Collection (v2.1)
 const postmanCollection = {
   info: {
     _postman_id: generateId(),
-    name: "Paisaid Jimoi API",
-    description: "Auto-generated Postman collection for Paisaid Jimoi API",
+    name: `Paisaid Jimoi API v${APP_VERSION}`,
+    version: APP_VERSION,
+    description: `Auto-generated Postman collection for Paisaid Jimoi API (v${APP_VERSION})`,
     schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
   },
   item: [] as any[],
@@ -19,6 +26,18 @@ const postmanCollection = {
     {
       key: "base_url",
       value: "http://localhost:8000/api/v1",
+      type: "string",
+    },
+    {
+      access_token: "",
+      type: "string",
+    },
+    {
+      refresh_token: "",
+      type: "string",
+    },
+    {
+      userId: "",
       type: "string",
     },
   ],
@@ -166,6 +185,114 @@ const apiEndpoints: ApiEndpoint[] = [
     auth: true,
     description: "Upload form-data file (requires Postman UI to attach file)",
     body: null, // Postman handles form-data manually usually
+  },
+
+  // --- RBAC Routes ---
+  // Roles
+  {
+    name: "Get All Roles",
+    method: "GET",
+    path: "/rbac/roles",
+    folder: "RBAC",
+    auth: true,
+  },
+  {
+    name: "Get Role By ID",
+    method: "GET",
+    path: "/rbac/roles/:id",
+    folder: "RBAC",
+    auth: true,
+  },
+  {
+    name: "Create Role",
+    method: "POST",
+    path: "/rbac/roles",
+    folder: "RBAC",
+    auth: true,
+    body: {
+      name: "New Role",
+      description: "Description of the role",
+    },
+  },
+  {
+    name: "Update Role",
+    method: "PUT",
+    path: "/rbac/roles/:id",
+    folder: "RBAC",
+    auth: true,
+    body: {
+      description: "Updated description",
+    },
+  },
+  {
+    name: "Delete Role",
+    method: "DELETE",
+    path: "/rbac/roles/:id",
+    folder: "RBAC",
+    auth: true,
+  },
+
+  // Permissions
+  {
+    name: "Get All Permissions",
+    method: "GET",
+    path: "/rbac/permissions",
+    folder: "RBAC",
+    auth: true,
+  },
+  {
+    name: "Get Permission By ID",
+    method: "GET",
+    path: "/rbac/permissions/:id",
+    folder: "RBAC",
+    auth: true,
+  },
+  {
+    name: "Create Permission",
+    method: "POST",
+    path: "/rbac/permissions",
+    folder: "RBAC",
+    auth: true,
+    body: {
+      slug: "resource:action",
+      description: "Permission description",
+    },
+  },
+  {
+    name: "Update Permission",
+    method: "PUT",
+    path: "/rbac/permissions/:id",
+    folder: "RBAC",
+    auth: true,
+    body: {
+      description: "Updated description",
+    },
+  },
+  {
+    name: "Delete Permission",
+    method: "DELETE",
+    path: "/rbac/permissions/:id",
+    folder: "RBAC",
+    auth: true,
+  },
+
+  // Assignments
+  {
+    name: "Get Role Permissions",
+    method: "GET",
+    path: "/rbac/roles/:roleId/permissions",
+    folder: "RBAC",
+    auth: true,
+  },
+  {
+    name: "Assign Permissions to Role",
+    method: "POST",
+    path: "/rbac/roles/:roleId/permissions",
+    folder: "RBAC",
+    auth: true,
+    body: {
+      permissionIds: [1, 2, 3],
+    },
   },
 ];
 
