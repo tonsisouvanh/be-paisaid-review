@@ -1,5 +1,3 @@
-import { prisma } from "../lib/prisma";
-
 const exampleCronJob = async (): Promise<void> => {
   const today = new Date();
 

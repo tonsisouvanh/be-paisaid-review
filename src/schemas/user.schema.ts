@@ -8,6 +8,7 @@ export const UserSchema = z.object({
   roleId: z.number().int({ message: "Role ID must be an integer" }).optional().nullable(),
   districtId: z.number().int({ message: "District ID must be an integer" }).optional().nullable(),
   isActive: z.boolean().optional(),
+  avatar: z.string().optional().nullable(),
 });
 
 export const ChangePasswordSchema = z.object({

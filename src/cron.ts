@@ -1,5 +1,6 @@
 import cron from "node-cron";
-import closeExpiredPositions from "./jobs/closeExpiredPositions";
+import exampleCronJob from "./jobs/exampleCronJob";
+import { cleanupOrphanedFiles } from "./jobs/cleanupOrphanedFiles";
 import { config } from "./config/env";
 
 const isProdMode = config.nodeEnv === "production";
@@ -7,7 +8,12 @@ const schedule = isProdMode ? "0 0 * * *" : "* * * * *";
 
 cron.schedule(schedule, async () => {
   console.log("Running daily position close job...");
-  await closeExpiredPositions();
+  await exampleCronJob();
+});
+
+// Run orphaned file cleanup daily at 3:00 AM
+cron.schedule("0 3 * * *", async () => {
+  await cleanupOrphanedFiles();
 });
 
 // Job 2: Send report every morning at 9 AM

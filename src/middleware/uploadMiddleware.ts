@@ -43,7 +43,7 @@ const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCa
     "image/webp",
     "application/pdf",
     "application/msword",
-    "application/vnd.openjwxmlformats-officedocument.wordprocessingml.document", // .docx
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
   ];
 
   if (allowedMimeTypes.includes(file.mimetype)) {

@@ -10,7 +10,8 @@ import { fileURLToPath } from "url";
 import corsOptions from "./config/corOrigins";
 import { config } from "./config/env";
 import { logger } from "./lib/logger";
-// import "./cron";
+// Cron Jobs
+import "./cron";
 import { responseFormatter } from "./lib/responseFormatter";
 import { errorHandler } from "./middleware/errorHandler";
 import { ErrorCodes } from "./config/errorCodes";

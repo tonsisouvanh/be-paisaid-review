@@ -108,6 +108,7 @@ export const createNewUser = async (data: any) => {
       roleId: parseInt(data.roleId),
       districtId: data.districtId ? parseInt(data.districtId) : null,
       isActive: data.isActive ?? true,
+      avatar: data.avatar,
     },
   });
 };

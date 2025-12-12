@@ -1,76 +1,31 @@
 import fs from "fs/promises";
 import path from "path";
-import { v4 as uuidv4 } from "uuid";
-// Dynamic file upload function allow multiple files upload at once which store in the req.files object
-export const uploadFile = async (req: any, dest: string): Promise<any> => {
-  if (!req.files) throw new Error("No files uploaded");
-
-  const files: any = req.files;
-  let uploadedFiles: any[] = [];
-
-  const processFile = async (file: any) => {
-    const uuidName = uuidv4();
-    const newFileName = `${path.parse(uuidName).name}${path.extname(file.name)}`;
-    const uploadPath = path.join(__dirname, `../uploads/${dest}`, newFileName);
-
-    await fs.mkdir(path.dirname(uploadPath), { recursive: true });
-    await file.mv(uploadPath);
-
-    const fileUrl = `${req.protocol}://${req.get("host")}/uploads/${dest}/${newFileName}`;
-    uploadedFiles.push({
-      fileName: newFileName,
-      url: fileUrl,
-      filePath: dest ? `uploads/${dest}/${newFileName}` : `uploads/${newFileName}`,
-      size: (file.size / 1024 / 1024).toFixed(2),
-      type: file.mimetype,
-    });
-  };
-
-  if (Array.isArray(files.files)) {
-    for (const file of files.files) {
-      await processFile(file);
-    }
-  } else {
-    for (const key of Object.keys(files)) {
-      const file = files[key];
-      await processFile(file);
-    }
-  }
-
-  return uploadedFiles;
-};
-
-// Implement single file upload ref to functino above
-export const uploadSingleFile = async (req: any, file: any, dest: string): Promise<any> => {
-  if (!file) return null;
-
-  const uuidName = uuidv4();
-  const newFileName = `${path.parse(uuidName).name}${path.extname(file.name)}`;
-  const uploadPath = path.join(__dirname, `../uploads/${dest}`, newFileName);
-
-  await fs.mkdir(path.dirname(uploadPath), { recursive: true });
-  await file.mv(uploadPath);
-
-  const fileUrl = `${req.protocol}://${req.get("host")}/uploads/${dest}/${newFileName}`;
-  return {
-    fileName: newFileName,
-    url: fileUrl,
-    filePath: `uploads/${dest}/${newFileName}`,
-    size: (file.size / 1024 / 1024).toFixed(2),
-    type: file.mimetype,
-  };
-};
 
 // Implement file delete function
 export const deleteFile = async (filePath: string): Promise<void> => {
   try {
-    const fullPath = path.join(__dirname, `../${filePath}`);
+    // Security: Prevent directory traversal
+    const safePath = path.normalize(filePath).replace(/^(\.\.[\/\\])+/, "");
+
+    // Ensure the path starts with 'uploads/' to restrict deletion to uploads directory
+    if (!safePath.startsWith("uploads/") && !safePath.startsWith("uploads\\")) {
+      throw new Error("Invalid file path: Must be within uploads directory");
+    }
+
+    const fullPath = path.join(process.cwd(), safePath);
+
+    // Extra verify that fullPath is indeed under process.cwd()/uploads
+    const uploadsDir = path.join(process.cwd(), "uploads");
+    if (!fullPath.startsWith(uploadsDir)) {
+      throw new Error("Invalid file path: Must be within uploads directory");
+    }
+
     await fs.unlink(fullPath); // Delete the file
   } catch (error: any) {
     if (error.code === "ENOENT") {
       // File not found, log a warning but don't throw an error that stops the main process
       console.warn(`File not found, skipping deletion: ${filePath}`);
-      throw new Error("ENOENT"); // Propagate a specific error code for handling
+      // throw new Error("ENOENT"); // Optional: decide if you want to throw
     } else {
       console.error(`Error deleting file: ${filePath}`, error);
       throw new Error("File delete failed"); // Re-throw a generic error for other failures
