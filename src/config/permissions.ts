@@ -81,3 +81,5 @@ export type ResourceType = (typeof AVAILABLE_RESOURCES)[number];
  * Examples: "view:candidate_profiles" | "create:users" | "unpublish:posts"
  */
 export type Permission = `${PermissionAction}:${ResourceType}`;
+
+export const SUPER_ADMIN_ROLE = "super_admin";

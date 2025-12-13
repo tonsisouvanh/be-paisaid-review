@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { prisma } from "../lib/prisma";
-import { Permission } from "../config/permissions";
+import { Permission, SUPER_ADMIN_ROLE } from "../config/permissions";
 
 export const authorizePermissions = (...requiredPermissions: Permission[]) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<any> => {
@@ -36,8 +36,8 @@ export const authorizePermissions = (...requiredPermissions: Permission[]) => {
       }
 
       // Admin bypass (optional)
-      const roleName = role.name.toLowerCase();
-      if (roleName === "superadmin") {
+      const roleName = role.name.toLowerCase().trim().replace(" ", "_");
+      if (roleName === SUPER_ADMIN_ROLE) {
         return next();
       }
 

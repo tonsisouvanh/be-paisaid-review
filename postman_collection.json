@@ -1,9 +1,7 @@
 {
   "info": {
-    "_postman_id": "k1286wag6a9mc511imnsqq",
-    "name": "Paisaid Jimoi API v1.0.0-build.202512101345",
-    "version": "1.0.0-build.202512101345",
-    "description": "Auto-generated Postman collection for Paisaid Jimoi API (v1.0.0-build.202512101345)",
+    "_postman_id": "jwbfmkkh039d1m9umr8wv",
+    "name": "Paisaid Jimoi API v1.0.0-build.202512130406",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -11,10 +9,25 @@
       "name": "Auth",
       "item": [
         {
-          "name": "Register",
+          "name": "POST Auth Register",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/auth/register",
               "host": [
@@ -24,24 +37,29 @@
                 "auth",
                 "register"
               ]
-            },
+            }
+          }
+        },
+        {
+          "name": "POST Auth Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"newuser\",\n  \"password\": \"password123\",\n  \"fullName\": \"New User\"\n}",
+              "raw": "{\n  \n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Register a new user"
-          }
-        },
-        {
-          "name": "Login (Cookie)",
-          "request": {
-            "method": "POST",
-            "header": [],
             "url": {
               "raw": "{{base_url}}/auth/login",
               "host": [
@@ -51,24 +69,29 @@
                 "auth",
                 "login"
               ]
-            },
+            }
+          }
+        },
+        {
+          "name": "POST Auth Login Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Login and receive HttpOnly Cookies"
-          }
-        },
-        {
-          "name": "Login (No Cookie / Token)",
-          "request": {
-            "method": "POST",
-            "header": [],
             "url": {
               "raw": "{{base_url}}/auth/login/token",
               "host": [
@@ -79,21 +102,11 @@
                 "login",
                 "token"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "description": "Login and receive Tokens in body"
+            }
           }
         },
         {
-          "name": "Refresh Token",
+          "name": "POST Auth Refresh-token",
           "request": {
             "method": "POST",
             "header": [
@@ -103,6 +116,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/auth/refresh-token",
               "host": [
@@ -112,20 +134,11 @@
                 "auth",
                 "refresh-token"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "Logout",
+          "name": "POST Auth Logout",
           "request": {
             "method": "POST",
             "header": [
@@ -135,6 +148,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/auth/logout",
               "host": [
@@ -148,7 +170,7 @@
           }
         },
         {
-          "name": "Get Me",
+          "name": "GET Auth Me",
           "request": {
             "method": "GET",
             "header": [
@@ -173,10 +195,74 @@
       ]
     },
     {
-      "name": "Users",
+      "name": "User",
       "item": [
         {
-          "name": "Get Users",
+          "name": "POST Users Change-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "change-password"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Users Update-user-profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/update-user-profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "update-user-profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Users",
           "request": {
             "method": "GET",
             "header": [
@@ -198,7 +284,39 @@
           }
         },
         {
-          "name": "Get One User",
+          "name": "POST Users Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Users One By id",
           "request": {
             "method": "GET",
             "header": [
@@ -222,39 +340,7 @@
           }
         },
         {
-          "name": "Create User",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{access_token}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/users/create",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "create"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"user2\",\n  \"password\": \"password123\",\n  \"fullName\": \"User Two\",\n  \"roleId\": 2,\n  \"districtId\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Update User",
+          "name": "PUT Users By id Edit",
           "request": {
             "method": "PUT",
             "header": [
@@ -264,6 +350,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/users/:id/edit",
               "host": [
@@ -274,52 +369,11 @@
                 ":id",
                 "edit"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Updated Name\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "Change Password",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{access_token}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/users/change-password",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "change-password"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"currentPassword\": \"oldpassword\",\n  \"newPassword\": \"newpassword\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Delete User",
+          "name": "DELETE Users By id Delete",
           "request": {
             "method": "DELETE",
             "header": [
@@ -341,14 +395,9 @@
               ]
             }
           }
-        }
-      ]
-    },
-    {
-      "name": "Upload",
-      "item": [
+        },
         {
-          "name": "Upload Single",
+          "name": "POST Users By id Reset-password",
           "request": {
             "method": "POST",
             "header": [
@@ -358,6 +407,53 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/:id/reset-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "reset-password"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "POST Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/upload",
               "host": [
@@ -366,17 +462,48 @@
               "path": [
                 "upload"
               ]
+            }
+          }
+        },
+        {
+          "name": "POST Upload Multiple",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "description": "Upload form-data file (requires Postman UI to attach file)"
+            "url": {
+              "raw": "{{base_url}}/upload/multiple",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "upload",
+                "multiple"
+              ]
+            }
           }
         }
       ]
     },
     {
-      "name": "RBAC",
+      "name": "Amenity",
       "item": [
         {
-          "name": "Get All Roles",
+          "name": "GET Amenities",
           "request": {
             "method": "GET",
             "header": [
@@ -387,19 +514,18 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles",
+              "raw": "{{base_url}}/amenities",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
-                "rbac",
-                "roles"
+                "amenities"
               ]
             }
           }
         },
         {
-          "name": "Get Role By ID",
+          "name": "GET Amenities By id",
           "request": {
             "method": "GET",
             "header": [
@@ -410,20 +536,19 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:id",
+              "raw": "{{base_url}}/amenities/:id",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
-                "rbac",
-                "roles",
+                "amenities",
                 ":id"
               ]
             }
           }
         },
         {
-          "name": "Create Role",
+          "name": "POST Amenities",
           "request": {
             "method": "POST",
             "header": [
@@ -433,6 +558,97 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/amenities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Amenities By id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/amenities/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Amenities By id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/amenities/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rbac",
+      "item": [
+        {
+          "name": "GET Rbac Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/rbac/roles",
               "host": [
@@ -442,22 +658,13 @@
                 "rbac",
                 "roles"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"New Role\",\n  \"description\": \"Description of the role\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "Update Role",
+          "name": "GET Rbac Roles By id",
           "request": {
-            "method": "PUT",
+            "method": "GET",
             "header": [
               {
                 "key": "Authorization",
@@ -475,20 +682,76 @@
                 "roles",
                 ":id"
               ]
-            },
+            }
+          }
+        },
+        {
+          "name": "POST Rbac Roles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"description\": \"Updated description\"\n}",
+              "raw": "{\n  \n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{base_url}}/rbac/roles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles"
+              ]
             }
           }
         },
         {
-          "name": "Delete Role",
+          "name": "PUT Rbac Roles By id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/rbac/roles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rbac",
+                "roles",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Rbac Roles By id",
           "request": {
             "method": "DELETE",
             "header": [
@@ -512,7 +775,7 @@
           }
         },
         {
-          "name": "Get All Permissions",
+          "name": "GET Rbac Permissions",
           "request": {
             "method": "GET",
             "header": [
@@ -535,7 +798,7 @@
           }
         },
         {
-          "name": "Get Permission By ID",
+          "name": "GET Rbac Permissions By id",
           "request": {
             "method": "GET",
             "header": [
@@ -559,7 +822,7 @@
           }
         },
         {
-          "name": "Create Permission",
+          "name": "POST Rbac Permissions",
           "request": {
             "method": "POST",
             "header": [
@@ -569,6 +832,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/rbac/permissions",
               "host": [
@@ -578,20 +850,11 @@
                 "rbac",
                 "permissions"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"slug\": \"resource:action\",\n  \"description\": \"Permission description\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "Update Permission",
+          "name": "PUT Rbac Permissions By id",
           "request": {
             "method": "PUT",
             "header": [
@@ -601,6 +864,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/rbac/permissions/:id",
               "host": [
@@ -611,20 +883,11 @@
                 "permissions",
                 ":id"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"description\": \"Updated description\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         },
         {
-          "name": "Delete Permission",
+          "name": "DELETE Rbac Permissions By id",
           "request": {
             "method": "DELETE",
             "header": [
@@ -648,7 +911,7 @@
           }
         },
         {
-          "name": "Get Role Permissions",
+          "name": "GET Rbac Roles By roleId Permissions",
           "request": {
             "method": "GET",
             "header": [
@@ -673,7 +936,7 @@
           }
         },
         {
-          "name": "Assign Permissions to Role",
+          "name": "POST Rbac Roles By roleId Permissions",
           "request": {
             "method": "POST",
             "header": [
@@ -683,6 +946,15 @@
                 "type": "text"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{base_url}}/rbac/roles/:roleId/permissions",
               "host": [
@@ -694,15 +966,6 @@
                 ":roleId",
                 "permissions"
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"permissionIds\": [\n    1,\n    2,\n    3\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         }
@@ -716,15 +979,8 @@
       "type": "string"
     },
     {
-      "access_token": "",
-      "type": "string"
-    },
-    {
-      "refresh_token": "",
-      "type": "string"
-    },
-    {
-      "userId": "",
+      "key": "access_token",
+      "value": "",
       "type": "string"
     }
   ]
