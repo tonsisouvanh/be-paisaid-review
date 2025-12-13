@@ -4,17 +4,18 @@
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "dev": "tsx watch src/server.ts",
     "dev:log": "nodemon --watch src --ext ts --exec \"tsx src/server.ts\"",
     "with-env": "dotenv -e .env.development.local --",
-    "db:generate": "npm run with-env npx prisma generate",
-    "db:migrate": "npm run with-env npx prisma migrate dev",
-    "db:seed": "npm run with-env npx prisma db seed",
-    "db:studio": "npm run with-env npx prisma studio --config ./prisma.config.ts",
+    "db:generate": "npm run with-env -- npx prisma generate",
+    "db:migrate": "npm run with-env -- npx prisma migrate dev",
+    "db:seed": "npm run with-env -- npx prisma db seed",
+    "db:studio": "npm run with-env -- npx prisma studio --config ./prisma.config.ts",
     "db:setup": "npm run db:migrate && npm run db:generate && npm run db:seed",
     "db:deploy:prod": "npx prisma migrate deploy && npx prisma generate",
-    "build": "npx prisma generate && tsc --outDir dist && npx mkdirp dist/generated && npx rimraf dist/generated/client && cp -r src/generated/client dist/generated/client",
+    "clean": "shx rm -rf dist",
+    "build": "npm run clean && npm run db:generate && tsc && shx mkdir -p dist/generated && shx cp -r src/generated/client dist/generated/client",
     "generate:postman": "tsx scripts/generate-postman.ts"
   },
   "prisma": {
@@ -65,6 +66,7 @@
     "dotenv-cli": "^10.0.0",
     "morgan": "^1.10.0",
     "prisma": "^7.1.0",
+    "shx": "^0.4.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"

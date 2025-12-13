@@ -1,61 +1,85 @@
 import { Prisma } from "../generated/client/client";
 import { prisma } from "../lib/prisma";
-import { paginateQuery } from "../utils";
+import { paginate } from "../lib/pagination";
 
-interface QueryParams {
-  page?: string;
-  limit?: string;
-  q?: string;
-}
-
-export const buildProvinceFilter = (query: QueryParams): Prisma.ProvinceWhereInput => {
+/**
+ * Filter for provinces
+ */
+export const buildProvinceFilter = (q?: string): Prisma.ProvinceWhereInput => {
   const where: Prisma.ProvinceWhereInput = { deletedAt: null };
 
-  if (query.q) {
-    where.OR = [{ provinceName: { contains: query.q } }];
+  if (q) {
+    where.OR = [{ provinceName: { contains: q } }, { provinceCode: { contains: q } }, { nameEng: { contains: q } }];
   }
 
   return where;
 };
 
-export const fetchProvinces = async (query: QueryParams) => {
-  const page = parseInt(query.page || "1", 10);
-  const limit = parseInt(query.limit || "10", 10);
-  const where = buildProvinceFilter(query);
+/**
+ * Fetch Provinces with Pagination and Search
+ */
+export const fetchProvinces = async (page: number, limit: number, q?: string) => {
+  const where = buildProvinceFilter(q);
 
-  const totalElements = await prisma.province.count({ where });
-  const { skip, adjustedPage, totalPages } = paginateQuery(page, limit, totalElements);
-
-  const provinces = await prisma.province.findMany({
-    where,
-    skip,
-    take: limit,
-    include: {
-      districts: {
-        select: {
-          id: true,
-          districtName: true,
-          districtCode: true,
+  return await paginate<Prisma.ProvinceGetPayload<{ include: { districts: true } }>>(
+    prisma.province,
+    {
+      where,
+      include: {
+        districts: {
+          where: { deletedAt: null },
+          select: {
+            id: true,
+            districtName: true,
+            districtCode: true,
+          },
         },
       },
+      orderBy: { provinceName: "asc" },
     },
-  });
-
-  return {
-    meta: {
-      totalElements,
-      currentPage: adjustedPage,
-      totalPages,
-      limit,
-      q: query.q || "",
-    },
-    data: provinces,
-  };
+    { page, limit }
+  );
 };
 
-export const deleteProvinceService = async (id: number) => {
-  const result = prisma.province.delete({
+export const createProvince = async (data: Prisma.ProvinceCreateInput) => {
+  return await prisma.province.create({ data });
+};
+
+export const updateProvince = async (id: number, data: Prisma.ProvinceUpdateInput) => {
+  return await prisma.province.update({
     where: { id },
+    data,
   });
-  return result;
+};
+
+export const deleteProvince = async (id: number) => {
+  // Soft delete
+  return await prisma.province.update({
+    where: { id },
+    data: { deletedAt: new Date() },
+  });
+};
+
+/**
+ * Fetch Districts (Optional, usually loaded via Province)
+ */
+export const fetchDistricts = async (page: number, limit: number, q?: string, provinceId?: number) => {
+  const where: Prisma.DistrictWhereInput = { deletedAt: null };
+
+  if (q) {
+    where.OR = [{ districtName: { contains: q } }, { districtCode: { contains: q } }];
+  }
+
+  if (provinceId) {
+    where.provinceId = provinceId;
+  }
+
+  return await paginate(
+    prisma.district,
+    {
+      where,
+      include: { province: true },
+    },
+    { page, limit }
+  );
 };

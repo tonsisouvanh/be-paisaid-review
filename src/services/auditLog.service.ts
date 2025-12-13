@@ -1,13 +1,11 @@
-import { PrismaClient } from "../generated/client";
 import { Request } from "express";
-
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 interface AuditLogData {
-  userId: number | null;
+  userId: string | null;
   action: string;
   entityType: string;
-  entityId?: number | null;
+  entityId?: string | number | null;
   method?: string;
   url?: string;
   ipAddress?: string;
@@ -22,7 +20,7 @@ export const createAuditLog = async (data: AuditLogData) => {
         userId: data.userId,
         action: data.action,
         entityType: data.entityType,
-        entityId: data.entityId ?? null,
+        entityId: data.entityId ? String(data.entityId) : null,
         method: data.method,
         url: data.url,
         ipAddress: data.ipAddress,
@@ -34,17 +32,18 @@ export const createAuditLog = async (data: AuditLogData) => {
     });
   } catch (error) {
     console.error("Failed to create audit log:", error);
-    throw new Error("Could not create audit log");
+    // Don't throw, just log. Audit failure shouldn't kill the request
+    // throw new Error("Could not create audit log");
   }
 };
 
 // Convenience function to create audit log from Express request
-export const createAuditLogFromRequest = async (req: Request, action: string, entityType: string, entityId?: number | null, details?: Record<string, any>) => {
+export const createAuditLogFromRequest = async (req: Request, action: string, entityType: string, entityId?: string | number | null, details?: Record<string, any>) => {
   await createAuditLog({
-    userId: (req.user as { userId: number } | undefined)?.userId ?? null,
+    userId: (req.user as { userId: string } | undefined)?.userId ?? null,
     action,
     entityType,
-    entityId,
+    entityId: entityId ? String(entityId) : null,
     method: req.method,
     url: req.originalUrl,
     ipAddress: req.ip,

@@ -9,7 +9,7 @@ export interface PaginationOptions {
  * Generic pagination helper for Prisma models
  */
 export const paginate = async <T>(
-  model: { count: (args: any) => Promise<number>; findMany: (args: any) => Promise<T[]> },
+  model: { count: (args: any) => Promise<number>; findMany: (args: any) => Promise<any> },
   args: any, // Prisma findMany args (where, include, orderBy, select, etc.)
   pagination: PaginationOptions
 ): Promise<PaginatedResponse<T>> => {

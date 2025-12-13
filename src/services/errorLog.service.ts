@@ -1,7 +1,5 @@
-import { PrismaClient } from "../generated/client";
+import { prisma } from "../lib/prisma";
 import { Request } from "express";
-
-const prisma = new PrismaClient();
 
 interface ErrorLogData {
   endpoint: string;
