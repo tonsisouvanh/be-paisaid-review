@@ -1,26 +1,21 @@
 import cron from "node-cron";
 import { config } from "./config/env";
 import { cleanupOrphanedFiles } from "./jobs/cleanupOrphanedFiles";
+import { cleanupCloudinary } from "./jobs/cleanupCloudinary";
+import { logger } from "./lib/logger";
 
 const isProdMode = config.nodeEnv === "production";
 const schedule = isProdMode ? "0 0 * * *" : "* * * * *";
 
 // Run orphaned file cleanup daily at 3:00 AM
-cron.schedule("0 3 * * *", async () => {
-  console.log("Running daily orphaned file cleanup job...");
-  await cleanupOrphanedFiles();
+cron.schedule("0 3 * * *", () => {
+  cleanupOrphanedFiles();
 });
 
-// cron.schedule(schedule, async () => {
-//   console.log("Running daily position close job...");
-//   await exampleCronJob();
-// });
-
-// 5secs testing cron
-// cron.schedule("*/8 * * * * *", async () => {
-//   console.log("Running 5secs position close job...");
-//   await cleanupOrphanedFiles();
-// });
+// Daily at 4:00 AM - Cleanup Cloudinary Orphans
+cron.schedule("0 4 * * *", () => {
+  cleanupCloudinary();
+});
 
 /*
 Cron time format:

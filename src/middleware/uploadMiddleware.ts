@@ -35,7 +35,7 @@ const storage = multer.diskStorage({
 });
 
 // File filter to control which files are accepted
-const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+export const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
   const allowedMimeTypes = [
     "image/jpeg",
     "image/png",
@@ -53,11 +53,20 @@ const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCa
   }
 };
 
-// Initialize multer
+// Initialize multer for Disk Storage
 export const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
   limits: {
     fileSize: 5 * 1024 * 1024, // 5MB file size limit
+  },
+});
+
+// Initialize multer for Memory Storage (Cloudinary)
+export const uploadMemory = multer({
+  storage: multer.memoryStorage(),
+  fileFilter: fileFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024,
   },
 });

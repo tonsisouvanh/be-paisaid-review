@@ -33,6 +33,12 @@ const envSchema = z.object({
   // Other app constants
   MAX_LOGIN_RECORD: z.coerce.number().default(10),
   SEED_PASSWORD: z.string().default("password"),
+
+  // Cloudinary
+  CLOUDINARY_URL: z.string().min(1, "CLOUDINARY_URL is required"),
+  CLOUDINARY_CLOUD_NAME: z.string().min(1, "CLOUDINARY_CLOUD_NAME is required"),
+  CLOUDINARY_API_KEY: z.string().min(1, "CLOUDINARY_API_KEY is required"),
+  CLOUDINARY_API_SECRET: z.string().min(1, "CLOUDINARY_API_SECRET is required"),
 });
 
 // Validate env vars
@@ -62,4 +68,8 @@ export const config = {
   baseDomain: env.BASE_DOMAIN,
   maxLoginRecord: env.MAX_LOGIN_RECORD,
   seedPassword: env.SEED_PASSWORD,
+  cloudinaryUrl: env.CLOUDINARY_URL,
+  cloudinaryCloudName: env.CLOUDINARY_CLOUD_NAME,
+  cloudinaryApiKey: env.CLOUDINARY_API_KEY,
+  cloudinaryApiSecret: env.CLOUDINARY_API_SECRET,
 };

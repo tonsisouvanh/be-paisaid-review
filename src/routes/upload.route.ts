@@ -1,6 +1,8 @@
 import express, { Request, Response, NextFunction } from "express";
-import { upload } from "../middleware/uploadMiddleware";
+import { upload, uploadMemory } from "../middleware/uploadMiddleware";
+import { uploadToCloudinary } from "../services/cloud-upload.service";
 import { MulterError } from "multer";
+import { requireAuth } from "../middleware/authMiddleware";
 
 const router = express.Router();
 
@@ -26,7 +28,7 @@ const uploadMiddleware = (middleware: any) => {
 // TODO: Add authentication middleware here if needed (e.g., verifyToken)
 
 // Upload a single file
-router.post("/", uploadMiddleware(upload.single("file")), (req: Request, res: Response) => {
+router.post("/", requireAuth, uploadMiddleware(upload.single("file")), (req: Request, res: Response) => {
   if (!req.file) {
     res.status(400).json({ message: "No file uploaded" });
     return;
@@ -53,8 +55,33 @@ router.post("/", uploadMiddleware(upload.single("file")), (req: Request, res: Re
   });
 });
 
+// Upload a single file to Cloudinary
+router.post("/cloud", requireAuth, uploadMiddleware(uploadMemory.single("file")), async (req: Request, res: Response) => {
+  if (!req.file) {
+    res.status(400).json({ message: "No file uploaded" });
+    return;
+  }
+
+  try {
+    const result = await uploadToCloudinary(req.file);
+    res.status(200).json({
+      message: "File uploaded to Cloudinary successfully",
+      data: {
+        filename: result.public_id,
+        originalname: req.file.originalname,
+        mimetype: result.format ? `${result.resource_type}/${result.format}` : req.file.mimetype,
+        size: result.bytes,
+        url: result.secure_url,
+        provider: "cloudinary",
+      },
+    });
+  } catch (error: any) {
+    res.status(500).json({ message: "Cloudinary upload failed", error: error.message });
+  }
+});
+
 // Upload multiple files
-router.post("/multiple", uploadMiddleware(upload.array("files", 10)), (req: Request, res: Response) => {
+router.post("/multiple", requireAuth, uploadMiddleware(upload.array("files", 10)), (req: Request, res: Response) => {
   if (!req.files || (req.files as Express.Multer.File[]).length === 0) {
     res.status(400).json({ message: "No files uploaded" });
     return;

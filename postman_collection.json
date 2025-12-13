@@ -1,7 +1,7 @@
 {
   "info": {
-    "_postman_id": "jwbfmkkh039d1m9umr8wv",
-    "name": "Paisaid Jimoi API v1.0.0-build.202512130406",
+    "_postman_id": "lq6l357q5ahhulrdw5fyee",
+    "name": "Paisaid Jimoi API v1.0.0-build.202512130924",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -461,6 +461,38 @@
               ],
               "path": [
                 "upload"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Upload Cloud",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/upload/cloud",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "upload",
+                "cloud"
               ]
             }
           }

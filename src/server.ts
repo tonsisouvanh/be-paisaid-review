@@ -17,6 +17,7 @@ import { errorHandler } from "./middleware/errorHandler";
 import { ErrorCodes } from "./config/errorCodes";
 // import { globalApiRateLimit } from "./middleware/rateLimitMiddleware";
 import routes from "./routes";
+import { configureCloudinary } from "./config/cloudinary";
 
 // Load environment variables
 dotenv.config();
@@ -26,7 +27,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app: Express = express();
-
+configureCloudinary();
 // Enable trust proxy for correct IP detection behind load balancers/reverse proxies
 app.set("trust proxy", 1);
 
