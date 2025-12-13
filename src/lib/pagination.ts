@@ -1,4 +1,4 @@
-import { PaginatedResponse } from "../types/app.type";
+import { PaginatedResponse } from "../types/app.type.js";
 
 export interface PaginationOptions {
   page?: number | string;

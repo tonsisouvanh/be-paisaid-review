@@ -1,8 +1,8 @@
 import express, { Request, Response, NextFunction } from "express";
-import { upload, uploadMemory } from "../middleware/uploadMiddleware";
-import { uploadToCloudinary } from "../services/cloud-upload.service";
+import { upload, uploadMemory } from "../middleware/uploadMiddleware.js";
+import { uploadToCloudinary } from "../services/cloud-upload.service.js";
 import { MulterError } from "multer";
-import { requireAuth } from "../middleware/authMiddleware";
+import { requireAuth } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 

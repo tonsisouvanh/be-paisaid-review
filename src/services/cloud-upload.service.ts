@@ -2,7 +2,7 @@ import { v2 as cloudinary } from "cloudinary";
 import stream from "stream";
 import { v4 as uuidv4 } from "uuid";
 import path from "path";
-import { sanitizeFileName } from "../lib/utils";
+import { sanitizeFileName } from "../lib/utils.js";
 
 /**
  * Uploads a buffer to Cloudinary using upload_stream.

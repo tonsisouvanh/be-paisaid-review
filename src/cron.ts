@@ -1,8 +1,8 @@
 import cron from "node-cron";
-import { config } from "./config/env";
-import { cleanupOrphanedFiles } from "./jobs/cleanupOrphanedFiles";
-import { cleanupCloudinary } from "./jobs/cleanupCloudinary";
-import { logger } from "./lib/logger";
+import { config } from "./config/env.js";
+import { cleanupOrphanedFiles } from "./jobs/cleanupOrphanedFiles.js";
+import { cleanupCloudinary } from "./jobs/cleanupCloudinary.js";
+import { logger } from "./lib/logger.js";
 
 const isProdMode = config.nodeEnv === "production";
 const schedule = isProdMode ? "0 0 * * *" : "* * * * *";

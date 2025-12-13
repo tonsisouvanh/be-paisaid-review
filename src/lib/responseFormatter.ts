@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { getLocalDateTime } from "./utils";
+import { getLocalDateTime } from "./utils.js";
 
 interface ResponseBody {
   success: boolean;

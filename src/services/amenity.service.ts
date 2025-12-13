@@ -1,8 +1,8 @@
-import { Prisma } from "../generated/client/client";
-import { prisma } from "../lib/prisma";
-import { PaginatedResponse } from "../types/app.type";
-import { paginate } from "../lib/pagination";
-import { slugify } from "../lib/utils";
+import { Prisma } from "../generated/client/client.js";
+import { prisma } from "../lib/prisma.js";
+import { PaginatedResponse } from "../types/app.type.js";
+import { paginate } from "../lib/pagination.js";
+import { slugify } from "../lib/utils.js";
 
 export interface AmenityQuery {
   q?: string;

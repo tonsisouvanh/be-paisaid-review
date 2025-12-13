@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { createProvince, deleteProvince, fetchDistricts, fetchProvinces, updateProvince } from "../services/master.service";
+import { createProvince, deleteProvince, fetchDistricts, fetchProvinces, updateProvince } from "../services/master.service.js";
 
 // --- Province Controllers ---
 

@@ -1,6 +1,6 @@
-import { Prisma } from "../generated/client/client";
-import { prisma } from "../lib/prisma";
-import { paginate } from "../lib/pagination";
+import { Prisma } from "../generated/client/client.js";
+import { prisma } from "../lib/prisma.js";
+import { paginate } from "../lib/pagination.js";
 
 /**
  * Filter for provinces

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { AmenityQuerySchema } from "../schemas/amenity.schema";
-import { createAmenity, deleteAmenity, fetchAllAmenities, getAmenityById, updateAmenity, AmenityQuery } from "../services/amenity.service";
+import { AmenityQuerySchema } from "../schemas/amenity.schema.js";
+import { createAmenity, deleteAmenity, fetchAllAmenities, getAmenityById, updateAmenity, AmenityQuery } from "../services/amenity.service.js";
 
 export const getAmenities = async (req: Request, res: Response, next: NextFunction) => {
   try {

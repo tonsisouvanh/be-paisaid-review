@@ -12,8 +12,8 @@ import {
   deletePermission,
   assignPermissionsToRole,
   getPermissionsForRole,
-} from "../services/rbac.service";
-import { RoleQuery, PermissionQuery } from "../types/rbac.type";
+} from "../services/rbac.service.js";
+import { RoleQuery, PermissionQuery } from "../types/rbac.type.js";
 
 // ==========================================
 // ROLE CONTROLLERS

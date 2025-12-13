@@ -1,9 +1,9 @@
 import express, { Router } from "express";
-import { changeUserPassword, createUser, softDeleteUser, editUser, getUser, getUsers, resetUserPassword, updateUserProfile } from "../controllers/user.controller";
-import { requireAuth } from "../middleware/authMiddleware";
-import { authorizePermissions } from "../middleware/authorizeMiddleware";
-import { validateData } from "../middleware/validationMiddleware";
-import { UserSchema } from "../schemas/user.schema";
+import { changeUserPassword, createUser, softDeleteUser, editUser, getUser, getUsers, resetUserPassword, updateUserProfile } from "../controllers/user.controller.js";
+import { requireAuth } from "../middleware/authMiddleware.js";
+import { authorizePermissions } from "../middleware/authorizeMiddleware.js";
+import { validateData } from "../middleware/validationMiddleware.js";
+import { UserSchema } from "../schemas/user.schema.js";
 
 const router: Router = express.Router();
 

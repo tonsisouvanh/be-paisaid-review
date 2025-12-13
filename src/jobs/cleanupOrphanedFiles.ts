@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
-import { prisma } from "../lib/prisma";
-import { logger } from "../lib/logger";
+import { prisma } from "../lib/prisma.js";
+import { logger } from "../lib/logger.js";
 
 const UPLOADS_DIR = path.join(process.cwd(), "uploads");
 

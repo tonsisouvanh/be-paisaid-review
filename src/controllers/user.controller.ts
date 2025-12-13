@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { ChangePasswordSchema, ResetPasswordSchema } from "../schemas/user.schema";
-import { changePasswordService, createNewUser, fetchAllUsers, fetchUserById, resetPasswordService, softRemoveUser, updateExistingUser } from "../services/user.service";
-import { UserQuery } from "../types/user.type";
+import { ChangePasswordSchema, ResetPasswordSchema } from "../schemas/user.schema.js";
+import { changePasswordService, createNewUser, fetchAllUsers, fetchUserById, resetPasswordService, softRemoveUser, updateExistingUser } from "../services/user.service.js";
+import { UserQuery } from "../types/user.type.js";
 
 export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
   try {

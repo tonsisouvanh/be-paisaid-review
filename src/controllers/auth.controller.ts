@@ -1,10 +1,10 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
-import { ErrorCodes } from "../config/errorCodes";
-import { clearAccessToken, clearRefreshToken, setAccessTokenCookie, setRefreshTokenCookie } from "../lib/cookies";
-import { generateAuthTokens, revokeRefreshToken, rotateRefreshToken } from "../services/token.service";
-import { logger } from "../lib/logger";
-import { prisma } from "../lib/prisma"; // Adjust path if needed
+import { ErrorCodes } from "../config/errorCodes.js";
+import { clearAccessToken, clearRefreshToken, setAccessTokenCookie, setRefreshTokenCookie } from "../lib/cookies.js";
+import { generateAuthTokens, revokeRefreshToken, rotateRefreshToken } from "../services/token.service.js";
+import { logger } from "../lib/logger.js";
+import { prisma } from "../lib/prisma.js"; // Adjust path if needed
 
 /**
  * Register a new user

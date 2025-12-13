@@ -12,9 +12,9 @@ import {
   removePermission,
   assignPermissions,
   getRolePermissions,
-} from "../controllers/rbac.controller";
-import { requireAuth } from "../middleware/authMiddleware";
-import { authorizePermissions } from "../middleware/authorizeMiddleware";
+} from "../controllers/rbac.controller.js";
+import { requireAuth } from "../middleware/authMiddleware.js";
+import { authorizePermissions } from "../middleware/authorizeMiddleware.js";
 
 const router: Router = express.Router();
 

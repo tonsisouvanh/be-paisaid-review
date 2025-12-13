@@ -2,7 +2,7 @@ import fs from "fs";
 import multer from "multer";
 import path from "path";
 import { v4 as uuidv4 } from "uuid";
-import { sanitizeFileName } from "../lib/utils";
+import { sanitizeFileName } from "../lib/utils.js";
 
 // Define storage for uploaded files
 const storage = multer.diskStorage({

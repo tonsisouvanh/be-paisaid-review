@@ -1,9 +1,9 @@
 import express, { Router } from "express";
-import { create, getAmenities, getAmenity, remove, update } from "../controllers/amenity.controller";
-import { requireAuth } from "../middleware/authMiddleware";
-import { authorizePermissions } from "../middleware/authorizeMiddleware";
-import { validateData } from "../middleware/validationMiddleware";
-import { AmenitySchema } from "../schemas/amenity.schema";
+import { create, getAmenities, getAmenity, remove, update } from "../controllers/amenity.controller.js";
+import { requireAuth } from "../middleware/authMiddleware.js";
+import { authorizePermissions } from "../middleware/authorizeMiddleware.js";
+import { validateData } from "../middleware/validationMiddleware.js";
+import { AmenitySchema } from "../schemas/amenity.schema.js";
 
 const router: Router = express.Router();
 

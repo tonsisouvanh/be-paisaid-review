@@ -1,8 +1,8 @@
-import { Prisma } from "../generated/client/client";
-import { prisma } from "../lib/prisma";
-import { paginate } from "../lib/pagination";
-import { PaginatedResponse } from "../types/app.type";
-import { RoleQuery, PermissionQuery, CreateRolePayload, UpdateRolePayload, CreatePermissionPayload, UpdatePermissionPayload, AssignPermissionsPayload } from "../types/rbac.type";
+import { Prisma } from "../generated/client/client.js";
+import { prisma } from "../lib/prisma.js";
+import { paginate } from "../lib/pagination.js";
+import { PaginatedResponse } from "../types/app.type.js";
+import { RoleQuery, PermissionQuery, CreateRolePayload, UpdateRolePayload, CreatePermissionPayload, UpdatePermissionPayload, AssignPermissionsPayload } from "../types/rbac.type.js";
 
 // ==========================================
 // ROLE SERVICE

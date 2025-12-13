@@ -1,4 +1,4 @@
-import allowedOrigins from "./allowOrigins";
+import allowedOrigins from "./allowOrigins.js";
 const corsOptions = {
   origin: (origin: any, callback: any) => {
     if (allowedOrigins.indexOf(origin) !== -1 || !origin) {

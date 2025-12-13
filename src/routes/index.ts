@@ -1,10 +1,10 @@
 import express from "express";
-import uploadRoutes from "./upload.route";
+import uploadRoutes from "./upload.route.js";
 
-import authRoutes from "./auth.route";
-import userRoutes from "./user.route";
-import amenityRoutes from "./amenity.route";
-import rbacRoutes from "./rbac.route";
+import authRoutes from "./auth.route.js";
+import userRoutes from "./user.route.js";
+import amenityRoutes from "./amenity.route.js";
+import rbacRoutes from "./rbac.route.js";
 
 const router = express.Router();
 

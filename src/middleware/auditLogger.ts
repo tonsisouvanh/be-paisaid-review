@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { prisma } from "../lib/prisma";
-import { getLocalDateTime } from "../lib/utils";
+import { prisma } from "../lib/prisma.js";
+import { getLocalDateTime } from "../lib/utils.js";
 
 interface AuditLogOptions {
   action: string;

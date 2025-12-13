@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { Prisma } from "../generated/client/client";
-import { handlePrismaError } from "../lib/utils";
-import { ErrorCodes } from "../config/errorCodes";
+import { Prisma } from "../generated/client/client.js";
+import { handlePrismaError } from "../lib/utils.js";
+import { ErrorCodes } from "../config/errorCodes.js";
 
 // Custom Application Error Class
 export class AppError extends Error {

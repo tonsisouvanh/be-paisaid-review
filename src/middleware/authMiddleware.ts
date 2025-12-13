@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { config } from "../config/env";
+import { config } from "../config/env.js";
 
-import { verifyRefreshToken } from "../services/token.service";
-import { AppError } from "./errorHandler";
+import { verifyRefreshToken } from "../services/token.service.js";
+import { AppError } from "./errorHandler.js";
 
 // Extend the Request interface to include the user property
 declare module "express-serve-static-core" {

@@ -1,8 +1,8 @@
 import { v2 as cloudinary } from "cloudinary";
-import { prisma } from "../lib/prisma";
-import { logger } from "../lib/logger";
-import { extractPublicIdFromUrl } from "../utils/cloudinaryUtils";
-import { deleteFromCloudinary } from "../services/cloud-upload.service";
+import { prisma } from "../lib/prisma.js";
+import { logger } from "../lib/logger.js";
+import { extractPublicIdFromUrl } from "../utils/cloudinaryUtils.js";
+import { deleteFromCloudinary } from "../services/cloud-upload.service.js";
 
 /**
  * Cleanup orphaned files in Cloudinary.

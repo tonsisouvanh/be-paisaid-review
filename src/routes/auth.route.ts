@@ -1,9 +1,9 @@
 import express, { Router } from "express";
-import { getMe, login, logout, refreshToken, register, loginNoCookie } from "../controllers/auth.controller";
-import { requireAuth, requireRefreshToken } from "../middleware/authMiddleware";
-import { authRateLimit } from "../middleware/rateLimitMiddleware";
-import { validateData } from "../middleware/validationMiddleware";
-import { userLoginSchema, userRegistrationSchema } from "../schemas/auth.schema";
+import { getMe, login, logout, refreshToken, register, loginNoCookie } from "../controllers/auth.controller.js";
+import { requireAuth, requireRefreshToken } from "../middleware/authMiddleware.js";
+import { authRateLimit } from "../middleware/rateLimitMiddleware.js";
+import { validateData } from "../middleware/validationMiddleware.js";
+import { userLoginSchema, userRegistrationSchema } from "../schemas/auth.schema.js";
 
 const router: Router = express.Router();
 

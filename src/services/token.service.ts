@@ -1,10 +1,10 @@
 import crypto from "crypto";
 import { add } from "date-fns";
-import { prisma } from "../lib/prisma";
-import { generateAccessToken } from "../lib/generateTokens";
-import { AppError } from "../middleware/errorHandler";
-import { ErrorCodes } from "../config/errorCodes";
-import { logger } from "../lib/logger";
+import { prisma } from "../lib/prisma.js";
+import { generateAccessToken } from "../lib/generateTokens.js";
+import { AppError } from "../middleware/errorHandler.js";
+import { ErrorCodes } from "../config/errorCodes.js";
+import { logger } from "../lib/logger.js";
 
 // Calculate expiry date (7 days from now)
 // Ideally this matches the cookie/jwt config

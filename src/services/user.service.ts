@@ -1,8 +1,8 @@
-import { Prisma } from "../generated/client/client";
-import { prisma } from "../lib/prisma";
-import { PaginatedResponse } from "../types/app.type";
-import { UserQuery } from "../types/user.type";
-import { paginate } from "../lib/pagination";
+import { Prisma } from "../generated/client/client.js";
+import { prisma } from "../lib/prisma.js";
+import { PaginatedResponse } from "../types/app.type.js";
+import { UserQuery } from "../types/user.type.js";
+import { paginate } from "../lib/pagination.js";
 import bcrypt from "bcrypt"; // Import needed for these functions
 
 /**

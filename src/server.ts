@@ -7,17 +7,17 @@ import helmet from "helmet";
 import morgan from "morgan";
 import path from "path";
 import { fileURLToPath } from "url";
-import corsOptions from "./config/corOrigins";
-import { config } from "./config/env";
-import { logger } from "./lib/logger";
+import corsOptions from "./config/corOrigins.js";
+import { config } from "./config/env.js";
+import { logger } from "./lib/logger.js";
 // Cron Jobs
-import "./cron";
-import { responseFormatter } from "./lib/responseFormatter";
-import { errorHandler } from "./middleware/errorHandler";
-import { ErrorCodes } from "./config/errorCodes";
+import "./cron.js";
+import { responseFormatter } from "./lib/responseFormatter.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { ErrorCodes } from "./config/errorCodes.js";
 // import { globalApiRateLimit } from "./middleware/rateLimitMiddleware";
-import routes from "./routes";
-import { configureCloudinary } from "./config/cloudinary";
+import routes from "./routes/index.js";
+import { configureCloudinary } from "./config/cloudinary.js";
 
 // Load environment variables
 dotenv.config();

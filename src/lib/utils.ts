@@ -1,4 +1,4 @@
-import { Prisma } from "../generated/client/client";
+import { Prisma } from "../generated/client/client.js";
 import { formatDistanceToNow } from "date-fns";
 import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 

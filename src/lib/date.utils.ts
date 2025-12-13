@@ -1,4 +1,4 @@
-import dayjs from "./dayjs-setup";
+import dayjs from "./dayjs-setup.js";
 
 /**
  * Get the current time in local timezone as Day.js
