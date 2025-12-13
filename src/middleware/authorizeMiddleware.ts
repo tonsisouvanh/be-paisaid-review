@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { prisma } from "../lib/prisma";
-import { Permission } from "../config/const";
+import { Permission } from "../config/permissions";
 
 export const authorizePermissions = (...requiredPermissions: Permission[]) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<any> => {
