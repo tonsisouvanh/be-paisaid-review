@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
-import { prisma } from "../src/lib/prisma"; // Adjust path if needed
-import { SYSTEM_ACTION, AVAILABLE_RESOURCES } from "../src/config/const"; // Adjust path if needed
-import { config } from "../src/config/env";
+import { prisma } from "../src/lib/prisma.js"; // Adjust path if needed
+import { SYSTEM_ACTION, AVAILABLE_RESOURCES } from "../src/config/permissions.js"; // Adjust path if needed
+import { config } from "../src/config/env.js";
 
 async function main() {
   try {

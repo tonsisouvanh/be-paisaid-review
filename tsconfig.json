@@ -15,6 +15,7 @@
     "sourceMap": true,
     "declaration": true,
     "outDir": "./dist",
+    "rootDir": ".",
     "strict": true,
     "allowJs": true,
     "noEmit": false,

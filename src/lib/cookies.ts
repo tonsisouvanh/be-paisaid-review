@@ -12,7 +12,7 @@ const COOKIE_MAX_AGE = {
   },
 };
 
-const DOMAIN = process.env.BASE_DOMAIN || "unitel.com.la";
+const DOMAIN = process.env.BASE_DOMAIN || "paisaid.com.la";
 const isProd = process.env.NODE_ENV === "production";
 
 type TokenType = "access" | "refresh";

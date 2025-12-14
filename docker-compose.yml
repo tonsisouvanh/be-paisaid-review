@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    container_name: be-paisaid-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+      - DATABASE_URL=mysql://root:paisaid@db:3306/paisaid_review
+      - DATABASE_HOST=db
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=paisaid
+      - DATABASE_NAME=paisaid_review
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    restart: always
+
+  db:
+    image: mariadb:10.6
+    container_name: be-paisaid-db
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: paisaid
+      MYSQL_DATABASE: paisaid_review
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+
+volumes:
+  db_data:

@@ -177,7 +177,7 @@ export const sendVerificationEmail = async ({ to, text, firstName, lastName, loc
       <body>
           <div class="container">
               <div class="header">
-                  <img src="https://careers.unitel.com.la/assets/images/logo-no-text-white.png" alt="${translations.logoAlt}" />
+                  <img src="https://careers.paisaid.com.la/assets/images/logo-no-text-white.png" alt="${translations.logoAlt}" />
                   <h1>${translations.headerTitle}</h1>
               </div>
               <div class="content">
@@ -199,7 +199,7 @@ export const sendVerificationEmail = async ({ to, text, firstName, lastName, loc
               </div>
               <div class="footer">
                   &copy; ${new Date().getFullYear()} ${translations.footerCopyright}<br />
-                  <a href="https://careers.unitel.com.la" target="_blank">${translations.visitWebsite}</a>
+                  <a href="https://careers.paisaid.com.la" target="_blank">${translations.visitWebsite}</a>
               </div>
           </div>
       </body>

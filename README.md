@@ -45,9 +45,28 @@ To start the backend, follow these steps:
 6. **localhost**
    `http://localhost:8000/api/v1`.
 
-7. Build and run docker
+7. **Run with Docker**
 
-- docker build -t uni-career-api:v1.0 .
-- docker run --rm -d -p 8000:8000 \
-  --name uni-career-api \
-  uni-career-api:v1.0
+   **Using Docker Compose (Recommended):**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+   - API: http://localhost:8000
+   - Uploads persistence: `./uploads` folder
+
+   **Manual Build:**
+
+   ```bash
+   docker build -t be-paisaid-api .
+   docker run -p 8000:8000 --env-file .env -v $(pwd)/uploads:/app/uploads be-paisaid-api
+   ```
+
+# 1. Rebuild and restart
+
+docker compose up -d --build
+
+# 2. Run migration again properly
+
+docker compose exec api npm run db:deploy:prod

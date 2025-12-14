@@ -1,5 +1,5 @@
 {
-  "name": "unitel-backend",
+  "name": "be-paisaid-api",
   "version": "1.0.0",
   "main": "dist/src/server.js",
   "type": "module",
@@ -11,6 +11,7 @@
     "db:generate": "npm run with-env -- npx prisma generate",
     "db:migrate": "npm run with-env -- npx prisma migrate dev",
     "db:seed": "npm run with-env -- npx prisma db seed",
+    "db:seed:prod": "npx prisma db seed",
     "db:studio": "npm run with-env -- npx prisma studio --config ./prisma.config.ts",
     "db:setup": "npm run db:migrate && npm run db:generate && npm run db:seed",
     "db:deploy:prod": "npx prisma migrate deploy && npx prisma generate",
@@ -19,7 +20,7 @@
     "generate:postman": "tsx scripts/generate-postman.ts"
   },
   "prisma": {
-    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -46,11 +47,14 @@
     "multer": "^2.0.2",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.3",
+    "morgan": "^1.10.0",
+    "prisma": "^7.1.0",
     "nodemon": "^3.1.10",
     "rimraf": "^4.4.1",
     "ua-parser-js": "^2.0.3",
     "uuid": "^11.1.0",
     "winston": "^3.17.0",
+    "tsx": "^4.21.0",
     "zod": "^3.24.4"
   },
   "devDependencies": {
@@ -64,11 +68,8 @@
     "@types/node": "^24.10.1",
     "@types/nodemailer": "^6.4.17",
     "dotenv-cli": "^10.0.0",
-    "morgan": "^1.10.0",
-    "prisma": "^7.1.0",
     "shx": "^0.4.0",
     "ts-node": "^10.9.2",
-    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
   "overrides": {

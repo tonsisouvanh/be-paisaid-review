@@ -28,7 +28,7 @@ const envSchema = z.object({
   EMAIL_PASS: z.string().min(1, "EMAIL_PASS is required"),
 
   // Domain
-  BASE_DOMAIN: z.string().default("unitel.com.la"),
+  BASE_DOMAIN: z.string().default("paisaid.com.la"),
 
   // Other app constants
   MAX_LOGIN_RECORD: z.coerce.number().default(10),
