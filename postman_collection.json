@@ -30,13 +30,8 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/register",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "register"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
             }
           }
         },
@@ -62,13 +57,8 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
             }
           }
         },
@@ -94,14 +84,8 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login/token",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "login",
-                "token"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login", "token"]
             }
           }
         },
@@ -127,13 +111,8 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/refresh-token",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "refresh-token"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "refresh-token"]
             }
           }
         },
@@ -159,13 +138,8 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/logout",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "logout"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
             }
           }
         },
@@ -182,13 +156,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/auth/me",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "auth",
-                "me"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
             }
           }
         }
@@ -219,13 +188,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users/change-password",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "change-password"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", "change-password"]
             }
           }
         },
@@ -251,13 +215,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users/update-user-profile",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "update-user-profile"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", "update-user-profile"]
             }
           }
         },
@@ -274,12 +233,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/users",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users"]
             }
           }
         },
@@ -305,13 +260,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users/create",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "create"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", "create"]
             }
           }
         },
@@ -328,14 +278,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/users/one/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "one",
-                ":id"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", "one", ":id"]
             }
           }
         },
@@ -361,14 +305,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users/:id/edit",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                ":id",
-                "edit"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id", "edit"]
             }
           }
         },
@@ -385,14 +323,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/users/:id/delete",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                ":id",
-                "delete"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id", "delete"]
             }
           }
         },
@@ -418,14 +350,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users/:id/reset-password",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                ":id",
-                "reset-password"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id", "reset-password"]
             }
           }
         }
@@ -456,12 +382,8 @@
             },
             "url": {
               "raw": "{{base_url}}/upload",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "upload"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["upload"]
             }
           }
         },
@@ -487,13 +409,8 @@
             },
             "url": {
               "raw": "{{base_url}}/upload/cloud",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "upload",
-                "cloud"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["upload", "cloud"]
             }
           }
         },
@@ -519,13 +436,8 @@
             },
             "url": {
               "raw": "{{base_url}}/upload/multiple",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "upload",
-                "multiple"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["upload", "multiple"]
             }
           }
         }
@@ -547,12 +459,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "amenities"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["amenities"]
             }
           }
         },
@@ -569,13 +477,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "amenities",
-                ":id"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["amenities", ":id"]
             }
           }
         },
@@ -601,12 +504,8 @@
             },
             "url": {
               "raw": "{{base_url}}/amenities",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "amenities"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["amenities"]
             }
           }
         },
@@ -632,13 +531,8 @@
             },
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "amenities",
-                ":id"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["amenities", ":id"]
             }
           }
         },
@@ -655,13 +549,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "amenities",
-                ":id"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["amenities", ":id"]
             }
           }
         }
@@ -682,14 +571,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles"
-              ]
+              "raw": "{{base_url}}/admin/roles",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles"]
             }
           }
         },
@@ -705,15 +589,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles", ":id"]
             }
           }
         },
@@ -738,14 +616,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/rbac/roles",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles"
-              ]
+              "raw": "{{base_url}}/admin/roles",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles"]
             }
           }
         },
@@ -770,15 +643,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles", ":id"]
             }
           }
         },
@@ -794,15 +661,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/roles/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles", ":id"]
             }
           }
         },
@@ -818,14 +679,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/permissions",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "permissions"
-              ]
+              "raw": "{{base_url}}/admin/permissions",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "permissions"]
             }
           }
         },
@@ -841,15 +697,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/permissions/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "permissions",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/permissions/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "permissions", ":id"]
             }
           }
         },
@@ -874,14 +724,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/rbac/permissions",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "permissions"
-              ]
+              "raw": "{{base_url}}/admin/permissions",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "permissions"]
             }
           }
         },
@@ -906,15 +751,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/rbac/permissions/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "permissions",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/permissions/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "permissions", ":id"]
             }
           }
         },
@@ -930,15 +769,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/permissions/:id",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "permissions",
-                ":id"
-              ]
+              "raw": "{{base_url}}/admin/permissions/:id",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "permissions", ":id"]
             }
           }
         },
@@ -954,16 +787,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:roleId/permissions",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles",
-                ":roleId",
-                "permissions"
-              ]
+              "raw": "{{base_url}}/admin/roles/:roleId/permissions",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles", ":roleId", "permissions"]
             }
           }
         },
@@ -988,16 +814,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/rbac/roles/:roleId/permissions",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "rbac",
-                "roles",
-                ":roleId",
-                "permissions"
-              ]
+              "raw": "{{base_url}}/admin/roles/:roleId/permissions",
+              "host": ["{{base_url}}"],
+              "path": ["rbac", "roles", ":roleId", "permissions"]
             }
           }
         }

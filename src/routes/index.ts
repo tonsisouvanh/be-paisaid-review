@@ -12,6 +12,6 @@ router.use("/auth", authRoutes);
 router.use("/users", userRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/amenities", amenityRoutes);
-router.use("/rbac", rbacRoutes);
+router.use("/admin", rbacRoutes);
 
 export default router;
