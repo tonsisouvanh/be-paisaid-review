@@ -3,6 +3,7 @@ import stream from "stream";
 import { v4 as uuidv4 } from "uuid";
 import path from "path";
 import { sanitizeFileName } from "../lib/utils.js";
+import { config } from "../config/env.js";
 
 /**
  * Uploads a buffer to Cloudinary using upload_stream.
@@ -11,7 +12,7 @@ import { sanitizeFileName } from "../lib/utils.js";
 export const uploadToCloudinary = (file: Express.Multer.File): Promise<any> => {
   return new Promise((resolve, reject) => {
     // Determine folder same as local strategy
-    let folder = "uploads/";
+    let folder = `${config.cloudinaryUploadFolder}/`;
     if (file.mimetype.startsWith("image/")) {
       folder += "images";
     } else if (file.mimetype.startsWith("application/pdf")) {
