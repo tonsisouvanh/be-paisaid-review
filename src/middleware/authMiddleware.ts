@@ -4,6 +4,7 @@ import { config } from "../config/env.js";
 
 import { verifyRefreshToken } from "../services/token.service.js";
 import { AppError } from "./errorHandler.js";
+import { logger } from "../lib/logger.js";
 
 // Extend the Request interface to include the user property
 declare module "express-serve-static-core" {
@@ -19,22 +20,32 @@ declare module "express-serve-static-core" {
 
 export const requireAuth = async (req: Request, res: Response, next: NextFunction): Promise<any> => {
   try {
+    logger.debug("--- requireAuth ---");
     // Get the access token from cookies or Authorization header
     let accessToken = req.cookies["access_token"];
+    if (accessToken) {
+      logger.debug("Token found in cookies");
+    }
+
     if (!accessToken) {
       const authHeader = req.headers.authorization;
+      if (authHeader) logger.debug("Token found in Authorization header");
       accessToken = authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
     }
 
     if (!accessToken) {
+      logger.debug("No access token provided");
       return res.status(401).json({ error: "Unauthorized", message: "No access token provided" });
     }
 
     // Verify the access token
+    logger.debug("Verifying token...");
     const payload = (await jwt.verify(accessToken, config.jwtAccessSecret)) as any;
+    logger.debug(`Token verified. Payload: ${JSON.stringify(payload)}`);
 
     // Validate the payload structure
     if (!payload.userId || !payload.roleId) {
+      logger.debug("Invalid token payload structure");
       return res.status(403).json({ error: "Forbidden", message: "Access token is invalid" });
     }
     // Set the user payload and proceed
@@ -42,14 +53,16 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
     return next();
   } catch (error) {
     if (error instanceof jwt.TokenExpiredError) {
+      logger.debug("Token expired");
       // Access token expired; let the Axios interceptor handle refreshing
       return res.status(401).json({ error: "Unauthorized", message: "Access token expired" });
     } else if (error instanceof jwt.JsonWebTokenError) {
+      logger.debug("Invalid token error");
       // Invalid access token
       return res.status(403).json({ error: "Forbidden", message: "Invalid access token" });
     }
 
-    console.error("Error verifying JWT:", error);
+    logger.error(`Error verifying JWT: ${error}`);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
