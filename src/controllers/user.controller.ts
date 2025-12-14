@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ChangePasswordSchema, ResetPasswordSchema } from "../schemas/user.schema.js";
-import { changePasswordService, createNewUser, fetchAllUsers, fetchUserById, resetPasswordService, softRemoveUser, updateExistingUser } from "../services/user.service.js";
+import { changePasswordService, createNewUser, fetchAllUsers, fetchUserById, resetPasswordService, softRemoveUser, updateAvatarService, updateExistingUser } from "../services/user.service.js";
 import { UserQuery } from "../types/user.type.js";
 
 export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
@@ -97,6 +97,27 @@ export const updateUserProfile = async (req: Request, res: Response, next: NextF
     const safeUpdateData = { fullName, avatar, bio, districtId };
 
     const result = await updateExistingUser(userId, safeUpdateData);
+    const { passwordHash, ...safeUser } = result;
+    res.json(safeUser);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const uploadUserAvatar = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { avatar } = req.body;
+
+    if (!avatar) {
+      return res.status(400).json({ message: "Avatar URL is required" });
+    }
+
+    const userId = (req as any).user?.userId || (req as any).user?.id;
+    if (!userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const result = await updateAvatarService(userId, avatar);
     const { passwordHash, ...safeUser } = result;
     res.json(safeUser);
   } catch (error) {

@@ -158,3 +158,11 @@ export const resetPasswordService = async (id: string, newPass: string) => {
     data: { passwordHash: hashedPassword },
   });
 };
+
+// Update avatar
+export const updateAvatarService = async (id: string, avatar: string) => {
+  return await prisma.user.update({
+    where: { id },
+    data: { avatar },
+  });
+};

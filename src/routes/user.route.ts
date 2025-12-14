@@ -4,6 +4,7 @@ import { requireAuth } from "../middleware/authMiddleware.js";
 import { authorizePermissions } from "../middleware/authorizeMiddleware.js";
 import { validateData } from "../middleware/validationMiddleware.js";
 import { UserSchema } from "../schemas/user.schema.js";
+import { uploadUserAvatar } from "../controllers/user.controller.js";
 
 const router: Router = express.Router();
 
@@ -11,7 +12,9 @@ const router: Router = express.Router();
 // 1. SELF MANAGEMENT (Authenticated Users)
 // ==========================================
 router.post("/change-password", requireAuth, changeUserPassword);
-router.post("/update-user-profile", requireAuth, updateUserProfile);
+router.put("/me", requireAuth, updateUserProfile);
+
+router.put("/me/avatar", requireAuth, uploadUserAvatar);
 
 // ==========================================
 // 2. ADMIN MANAGEMENT (RBAC Restricted)
