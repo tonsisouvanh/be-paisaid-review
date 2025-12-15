@@ -62,6 +62,7 @@ export const AVAILABLE_RESOURCES = [
   "users",
   "files", // custom
   "candidates", // custom
+  "tags", // Added new resource
 ] as const;
 
 /**
