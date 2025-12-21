@@ -60,7 +60,14 @@ const scanIndexForPrefixes = (): RoutePrefixMap => {
   while ((importMatch = importRegex.exec(content)) !== null) {
     const varName = importMatch[1];
     let fileName = importMatch[2];
-    if (!fileName.endsWith(".ts")) fileName += ".ts";
+
+    // Fix: Handle ESM imports with .js extension by replacing with .ts
+    if (fileName.endsWith(".js")) {
+      fileName = fileName.replace(/\.js$/, ".ts");
+    } else if (!fileName.endsWith(".ts")) {
+      fileName += ".ts";
+    }
+
     imports[varName] = fileName;
   }
 
@@ -133,7 +140,56 @@ const scanRouteFile = (filename: string, prefix: string): RouteInfo[] => {
   return routes;
 };
 
-// --- Generator ---
+// ... imports
+const SCHEMAS_DIR = path.join(process.cwd(), "src", "schemas");
+
+// ... (keep scanIndexForPrefixes and scanRouteFile)
+
+/**
+ * 3. Scan Schema Directory for defaults
+ * Returns a map of "ResourceName" -> { field: "type" }
+ */
+const scanSchemas = (): Record<string, Record<string, any>> => {
+  if (!fs.existsSync(SCHEMAS_DIR)) return {};
+
+  const files = fs.readdirSync(SCHEMAS_DIR).filter((f) => f.endsWith(".schema.ts"));
+  const schemaMap: Record<string, Record<string, any>> = {};
+
+  for (const file of files) {
+    const content = fs.readFileSync(path.join(SCHEMAS_DIR, file), "utf-8");
+
+    // Naive regex to find "export const [Name]Schema = z.object({"
+    const schemaRegex = /export\s+const\s+(\w+)Schema\s*=\s*z\.object\(\s*\{([\s\S]*?)\}\s*\)/g;
+
+    let match;
+    while ((match = schemaRegex.exec(content)) !== null) {
+      const schemaName = match[1]; // e.g. "Amenity"
+      const bodyContent = match[2];
+
+      const fields: Record<string, any> = {};
+
+      // Parse fields: "name: z.string()..."
+      // Capture key and naive validation chain
+      const fieldRegex = /(\w+):\s*z\.([a-zA-Z0-9_]+)\(/g;
+      let fieldMatch;
+      while ((fieldMatch = fieldRegex.exec(bodyContent)) !== null) {
+        const key = fieldMatch[1];
+        const type = fieldMatch[2];
+
+        // Basic defaults
+        if (type === "string") fields[key] = "string";
+        else if (type === "number" || type === "coerce") fields[key] = 0;
+        else if (type === "boolean") fields[key] = true;
+        else fields[key] = null;
+      }
+
+      schemaMap[schemaName] = fields;
+    }
+  }
+  return schemaMap;
+};
+
+// ...
 
 const run = () => {
   console.log("🚀 Starting Postman Collection Generator (Static Analysis)...");
@@ -142,9 +198,13 @@ const run = () => {
   const prefixMap = scanIndexForPrefixes();
   console.log("Found Prefixes:", prefixMap);
 
+  // 2. Get Schemas
+  const schemas = scanSchemas();
+  // console.log("Found Schemas:", Object.keys(schemas));
+
   const folders: Folder[] = [];
 
-  // 2. Scan Files
+  // 3. Scan Files
   for (const [filename, prefix] of Object.entries(prefixMap)) {
     const endpoints = scanRouteFile(filename, prefix);
 
@@ -159,7 +219,7 @@ const run = () => {
     }
   }
 
-  // 3. Build JSON
+  // 4. Build JSON
   const packageJson = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8"));
   const version = `${packageJson.version}-build.${getTimestamp()}`;
 
@@ -169,50 +229,63 @@ const run = () => {
       name: `Paisaid Jimoi API v${version}`,
       schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     },
-    item: folders.map((folder) => ({
-      name: folder.name,
-      item: folder.routes.map((route) => {
-        // Basic Body for POST/PUT
-        const hasBody = ["POST", "PUT", "PATCH"].includes(route.method);
-        const requestBody = hasBody
-          ? {
-              mode: "raw",
-              raw: "{\n  \n}",
-              options: { raw: { language: "json" } },
-            }
-          : undefined;
+    item: folders.map((folder) => {
+      // Find matching schema for this folder
+      // e.g. folder="User" -> schemas["User"]
+      // e.g. folder="Amenity" -> schemas["Amenity"]
+      const defaultBody = schemas[folder.name] || {};
 
-        // Auth Header (Default to Bearer)
-        const headers = [
-          {
-            key: "Authorization",
-            value: "Bearer {{access_token}}",
-            type: "text",
-          },
-        ];
+      return {
+        name: folder.name,
+        item: folder.routes.map((route) => {
+          // Basic Body for POST/PUT
+          const hasBody = ["POST", "PUT", "PATCH"].includes(route.method);
 
-        return {
-          name: route.name,
-          request: {
-            method: route.method,
-            header: headers,
-            body: requestBody,
-            url: {
-              raw: `{{base_url}}${route.fullPath}`,
-              host: ["{{base_url}}"],
-              path: route.fullPath.split("/").filter(Boolean),
+          let rawBody = "{\n  \n}";
+          if (hasBody && Object.keys(defaultBody).length > 0) {
+            rawBody = JSON.stringify(defaultBody, null, 2);
+          }
+
+          const requestBody = hasBody
+            ? {
+                mode: "raw",
+                raw: rawBody,
+                options: { raw: { language: "json" } },
+              }
+            : undefined;
+
+          // ... (rest of route building)
+          const headers = [
+            {
+              key: "Authorization",
+              value: "Bearer {{access_token}}",
+              type: "text",
             },
-          },
-        };
-      }),
-    })),
+          ];
+
+          return {
+            name: route.name,
+            request: {
+              method: route.method,
+              header: headers,
+              body: requestBody,
+              url: {
+                raw: `{{base_url}}${route.fullPath}`,
+                host: ["{{base_url}}"],
+                path: route.fullPath.split("/").filter(Boolean),
+              },
+            },
+          };
+        }),
+      };
+    }),
     variable: [
       { key: "base_url", value: BASE_URL, type: "string" },
       { key: "access_token", value: "", type: "string" },
     ],
   };
 
-  // 4. Write
+  // 5. Write
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(postmanCollection, null, 2));
   console.log(`✅ Collection generated at: ${OUTPUT_FILE}`);
 };

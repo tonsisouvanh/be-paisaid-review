@@ -1,7 +1,7 @@
 {
   "info": {
-    "_postman_id": "lq6l357q5ahhulrdw5fyee",
-    "name": "Paisaid Jimoi API v1.0.0-build.202512130924",
+    "_postman_id": "mjntoodixoknlhwp41i61a",
+    "name": "Paisaid Jimoi API v1.0.0-build.202512151000",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -30,8 +30,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/register",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "register"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
             }
           }
         },
@@ -57,8 +62,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
           }
         },
@@ -84,8 +94,14 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/login/token",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login", "token"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                "token"
+              ]
             }
           }
         },
@@ -111,8 +127,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/refresh-token",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "refresh-token"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh-token"
+              ]
             }
           }
         },
@@ -138,8 +159,13 @@
             },
             "url": {
               "raw": "{{base_url}}/auth/logout",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "logout"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
             }
           }
         },
@@ -156,8 +182,13 @@
             ],
             "url": {
               "raw": "{{base_url}}/auth/me",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "me"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
             }
           }
         }
@@ -179,7 +210,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -188,15 +219,20 @@
             },
             "url": {
               "raw": "{{base_url}}/users/change-password",
-              "host": ["{{base_url}}"],
-              "path": ["users", "change-password"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "change-password"
+              ]
             }
           }
         },
         {
-          "name": "POST Users Update-user-profile",
+          "name": "PUT Users Me",
           "request": {
-            "method": "POST",
+            "method": "PUT",
             "header": [
               {
                 "key": "Authorization",
@@ -206,7 +242,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -214,9 +250,47 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/users/update-user-profile",
-              "host": ["{{base_url}}"],
-              "path": ["users", "update-user-profile"]
+              "raw": "{{base_url}}/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Users Me Avatar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/me/avatar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "avatar"
+              ]
             }
           }
         },
@@ -233,8 +307,12 @@
             ],
             "url": {
               "raw": "{{base_url}}/users",
-              "host": ["{{base_url}}"],
-              "path": ["users"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
             }
           }
         },
@@ -251,7 +329,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -260,8 +338,13 @@
             },
             "url": {
               "raw": "{{base_url}}/users/create",
-              "host": ["{{base_url}}"],
-              "path": ["users", "create"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "create"
+              ]
             }
           }
         },
@@ -278,8 +361,14 @@
             ],
             "url": {
               "raw": "{{base_url}}/users/one/:id",
-              "host": ["{{base_url}}"],
-              "path": ["users", "one", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "one",
+                ":id"
+              ]
             }
           }
         },
@@ -296,7 +385,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -305,8 +394,14 @@
             },
             "url": {
               "raw": "{{base_url}}/users/:id/edit",
-              "host": ["{{base_url}}"],
-              "path": ["users", ":id", "edit"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "edit"
+              ]
             }
           }
         },
@@ -323,8 +418,14 @@
             ],
             "url": {
               "raw": "{{base_url}}/users/:id/delete",
-              "host": ["{{base_url}}"],
-              "path": ["users", ":id", "delete"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "delete"
+              ]
             }
           }
         },
@@ -341,7 +442,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"fullName\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -350,8 +451,14 @@
             },
             "url": {
               "raw": "{{base_url}}/users/:id/reset-password",
-              "host": ["{{base_url}}"],
-              "path": ["users", ":id", "reset-password"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ":id",
+                "reset-password"
+              ]
             }
           }
         }
@@ -382,8 +489,12 @@
             },
             "url": {
               "raw": "{{base_url}}/upload",
-              "host": ["{{base_url}}"],
-              "path": ["upload"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "upload"
+              ]
             }
           }
         },
@@ -409,8 +520,13 @@
             },
             "url": {
               "raw": "{{base_url}}/upload/cloud",
-              "host": ["{{base_url}}"],
-              "path": ["upload", "cloud"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "upload",
+                "cloud"
+              ]
             }
           }
         },
@@ -436,8 +552,13 @@
             },
             "url": {
               "raw": "{{base_url}}/upload/multiple",
-              "host": ["{{base_url}}"],
-              "path": ["upload", "multiple"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "upload",
+                "multiple"
+              ]
             }
           }
         }
@@ -459,8 +580,12 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities",
-              "host": ["{{base_url}}"],
-              "path": ["amenities"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities"
+              ]
             }
           }
         },
@@ -477,8 +602,13 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": ["{{base_url}}"],
-              "path": ["amenities", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities",
+                ":id"
+              ]
             }
           }
         },
@@ -495,7 +625,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"name\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -504,8 +634,12 @@
             },
             "url": {
               "raw": "{{base_url}}/amenities",
-              "host": ["{{base_url}}"],
-              "path": ["amenities"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities"
+              ]
             }
           }
         },
@@ -522,7 +656,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \n}",
+              "raw": "{\n  \"name\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -531,8 +665,13 @@
             },
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": ["{{base_url}}"],
-              "path": ["amenities", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities",
+                ":id"
+              ]
             }
           }
         },
@@ -549,8 +688,13 @@
             ],
             "url": {
               "raw": "{{base_url}}/amenities/:id",
-              "host": ["{{base_url}}"],
-              "path": ["amenities", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "amenities",
+                ":id"
+              ]
             }
           }
         }
@@ -560,7 +704,7 @@
       "name": "Rbac",
       "item": [
         {
-          "name": "GET Rbac Roles",
+          "name": "GET Admin Roles",
           "request": {
             "method": "GET",
             "header": [
@@ -572,13 +716,18 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/roles",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles"
+              ]
             }
           }
         },
         {
-          "name": "GET Rbac Roles By id",
+          "name": "GET Admin Roles By id",
           "request": {
             "method": "GET",
             "header": [
@@ -590,13 +739,19 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/roles/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "POST Rbac Roles",
+          "name": "POST Admin Roles",
           "request": {
             "method": "POST",
             "header": [
@@ -617,13 +772,18 @@
             },
             "url": {
               "raw": "{{base_url}}/admin/roles",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles"
+              ]
             }
           }
         },
         {
-          "name": "PUT Rbac Roles By id",
+          "name": "PUT Admin Roles By id",
           "request": {
             "method": "PUT",
             "header": [
@@ -644,13 +804,19 @@
             },
             "url": {
               "raw": "{{base_url}}/admin/roles/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "DELETE Rbac Roles By id",
+          "name": "DELETE Admin Roles By id",
           "request": {
             "method": "DELETE",
             "header": [
@@ -662,13 +828,19 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/roles/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "GET Rbac Permissions",
+          "name": "GET Admin Permissions",
           "request": {
             "method": "GET",
             "header": [
@@ -680,13 +852,18 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/permissions",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "permissions"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "permissions"
+              ]
             }
           }
         },
         {
-          "name": "GET Rbac Permissions By id",
+          "name": "GET Admin Permissions By id",
           "request": {
             "method": "GET",
             "header": [
@@ -698,13 +875,19 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/permissions/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "permissions", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "permissions",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "POST Rbac Permissions",
+          "name": "POST Admin Permissions",
           "request": {
             "method": "POST",
             "header": [
@@ -725,13 +908,18 @@
             },
             "url": {
               "raw": "{{base_url}}/admin/permissions",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "permissions"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "permissions"
+              ]
             }
           }
         },
         {
-          "name": "PUT Rbac Permissions By id",
+          "name": "PUT Admin Permissions By id",
           "request": {
             "method": "PUT",
             "header": [
@@ -752,13 +940,19 @@
             },
             "url": {
               "raw": "{{base_url}}/admin/permissions/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "permissions", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "permissions",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "DELETE Rbac Permissions By id",
+          "name": "DELETE Admin Permissions By id",
           "request": {
             "method": "DELETE",
             "header": [
@@ -770,13 +964,19 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/permissions/:id",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "permissions", ":id"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "permissions",
+                ":id"
+              ]
             }
           }
         },
         {
-          "name": "GET Rbac Roles By roleId Permissions",
+          "name": "GET Admin Roles By roleId Permissions",
           "request": {
             "method": "GET",
             "header": [
@@ -788,13 +988,20 @@
             ],
             "url": {
               "raw": "{{base_url}}/admin/roles/:roleId/permissions",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles", ":roleId", "permissions"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles",
+                ":roleId",
+                "permissions"
+              ]
             }
           }
         },
         {
-          "name": "POST Rbac Roles By roleId Permissions",
+          "name": "POST Admin Roles By roleId Permissions",
           "request": {
             "method": "POST",
             "header": [
@@ -815,8 +1022,428 @@
             },
             "url": {
               "raw": "{{base_url}}/admin/roles/:roleId/permissions",
-              "host": ["{{base_url}}"],
-              "path": ["rbac", "roles", ":roleId", "permissions"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "roles",
+                ":roleId",
+                "permissions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Master",
+      "item": [
+        {
+          "name": "GET Master Provinces",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/provinces",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "provinces"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Master Provinces By id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/provinces/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "provinces",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Master Provinces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/master/provinces",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "provinces"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Master Provinces By id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/master/provinces/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "provinces",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Master Provinces By id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/provinces/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "provinces",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Master Districts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/districts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "districts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Master Districts By id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/districts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "districts",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Master Districts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/master/districts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "districts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Master Districts By id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/master/districts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "districts",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Master Districts By id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/master/districts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "master",
+                "districts",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tag",
+      "item": [
+        {
+          "name": "GET Tags",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tags",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tags"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Tags By id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tags/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tags",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Tags",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tags",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tags"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Tags By id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tags/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tags",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Tags By id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tags/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tags",
+                ":id"
+              ]
             }
           }
         }
